@@ -12,8 +12,6 @@ not load that directory itself reads `working.md`, `writing.md` and
 `simplicity.md` there before starting.
 
 ## Apps
-
-Open a scene only in the version named here.
 {% if 'houdini' in apps %}
 - Houdini {{ 'Indie' if houdini_licence == 'indie' else 'FX or Core' }}, version TODO.
 {%- if houdini_licence == 'indie' %} Scenes are `.hiplc`, HDAs `.hdalc`. A
@@ -30,8 +28,8 @@ Open a scene only in the version named here.
 {%- endif %}
 {%- if 'resolve' in apps %}
 - DaVinci Resolve {{ 'Studio' if resolve_edition == 'studio' else '(free)' }}, version TODO.
-{%- if resolve_edition == 'free' %} Scripts run only inside Resolve, so an
-  agent cannot drive it.
+{%- if resolve_edition == 'free' %} An agent cannot drive it: scripting from
+  outside Resolve needs Studio.
 {%- endif %}
 {%- endif %}
 - Renderer and plugins, with versions: TODO.
@@ -61,9 +59,9 @@ export/   finished deliverables
 notes/    LOG.md and render logs
 ```
 
-Frame rate TODO, resolution TODO. Names are lowercase with underscores. Versions have four digits, frames are
-`name.1001.exr`. A render's version folder matches the scene version that made
-it.
+Frame rate TODO, resolution TODO. Names are lowercase with underscores.
+Versions have four digits, frames are `name.1001.exr`. A render's version
+folder matches the scene version that made it.
 {%- endif %}
 {%- if storage_path %}
 
@@ -77,8 +75,7 @@ between the two.
 
 ## Notes outside this folder
 
-Sandro's handwritten notes and sketches for this project are on his
-reMarkable, in `{{ remarkable_path }}`. The `remarkable` MCP server
-reads them. A decision may exist only there: read the notes, or ask, before
-assuming.
+Sandro's handwritten notes for this project are on his reMarkable in
+`{{ remarkable_path }}`, read through the `remarkable` MCP server. A decision
+may exist only there: check them, or ask, before assuming.
 {%- endif %}

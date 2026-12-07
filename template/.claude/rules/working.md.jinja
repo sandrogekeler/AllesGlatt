@@ -21,14 +21,13 @@ these rules hold where `.claude/settings.json` cannot.
   Save only when Sandro asks, or before an experimental or destructive change.
   Then save as the next version (`_v0006` to `_v0007`), never over one.
 - Never save a scene that holds unsaved changes you did not make: ask first.
-- Open a scene only in the app version it was saved with: a newer one upgrades
-  the file. When the version differs, ask.
+- Open a scene only in the app version `AGENTS.md` names: a newer one upgrades
+  the file. When they differ, ask.
 {%- if pipeline == 'prism' %}
 - Version up through Prism, so it writes the version's `versioninfo.json`. When
   Prism cannot be reached from the app, ask.
-- Prism finds files by path and name. Never rename or move a scene, version or
-  folder; create entities through Prism. Change `00_Pipeline/pipeline.json`
-  only through Prism's Project Settings.
+- Prism finds files by path and name: create entities through Prism, and
+  change `00_Pipeline/pipeline.json` only in its Project Settings.
 {%- endif %}
 - A path you write into a scene is relative, so the project opens from any
   drive and on either machine. Absolute paths already in a scene stay as they
@@ -53,8 +52,7 @@ these rules hold where `.claude/settings.json` cannot.
   Never open one with auto-run on, or run its scripts, without asking.
 - Before using a downloaded asset, add it to `notes/ASSETS.md`: its source and
   its licence. No licence, no use.
-- Commit the text you changed (scripts, notes, configs) with git. Git tracks
-  text only and has no remote.
+- Commit the text you changed (scripts, notes, configs) with git.
 
 ## Scene standard
 
@@ -63,7 +61,6 @@ these rules hold where `.claude/settings.json` cannot.
   export authors `metersPerUnit = 1` and `upAxis = "Y"`.
 - Frames start at 1001.
 - Colour comes from one OCIO config, named by the `OCIO` environment variable.
-- Frame rate and resolution come from {% if pipeline == 'prism' %}`00_Pipeline/pipeline.json`{% else %}`AGENTS.md`{% endif %}.
 
 ## Renders, sims and caches
 
