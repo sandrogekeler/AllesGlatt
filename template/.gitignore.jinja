@@ -1,0 +1,20 @@
+# Allowlist: git tracks text only. Scenes, caches and renders are versioned by
+# file name, so everything is ignored and the text formats are let back in.
+*
+!*/
+!.gitignore
+!*.md
+!*.py
+!*.vfl
+!*.json
+!*.yml
+!*.yaml
+!*.toml
+
+# Never in git, although the patterns above match them.
+.claude/settings.local.json
+CLAUDE.local.md
+.env
+__pycache__/
+backup/
+.mayaSwatches/

@@ -1,0 +1,39 @@
+# Renders the template for each kind of project, simulates an update, and checks
+# the rules shared with AllesSandro have not drifted from its copies.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  template:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r tests/requirements.txt
+      - name: Template tests
+        run: tests/test_template.sh
+      # writing.md and simplicity.md are AllesSandro's. Change them there and copy them here.
+      - name: Shared rules match AllesSandro
+        run: |
+          for f in writing simplicity; do
+            curl -fsSL "https://raw.githubusercontent.com/sandrogekeler/AllesSandro/main/template/.claude/rules/$f.md" \
+              | diff -u - "template/.claude/rules/$f.md"
+          done

@@ -1,0 +1,51 @@
+# {{ project_name }}
+
+{{ description or 'TODO: one line on what this project is.' }}
+
+<!-- Project-owned. Seeded once from sandrogekeler/AllesGlatt; rewrite freely.
+The one agent file: Codex reads it directly, CLAUDE.md and GEMINI.md import it.
+It loads into every session, so keep it short. Never list assets, versions or
+departments here: the folders{% if pipeline == 'prism' %} and pipeline.json{% endif %} hold them, and a list goes stale. -->
+
+Rules shared with other projects are in `.claude/rules/`. An agent that does
+not load that directory itself reads `working.md`, `writing.md` and
+`simplicity.md` there before starting.
+
+## Layout
+{% if pipeline == 'prism' %}
+A [Prism Pipeline](https://prism-pipeline.com) project. Prism owns the folders,
+names and versions. `00_Pipeline/pipeline.json` holds the project settings
+(frame rate, resolution, version format, departments): read it there.
+
+- `00_Pipeline/`: Prism's config, hooks and plugins.
+- `03_Production/Assets/<category>/<asset>/` and `03_Production/Shots/`: one
+  folder per entity. Scenes are in
+  `Scenefiles/<department>/<task>/<entity>_<task>_v####.<ext>`, each beside its
+  `versioninfo.json`. Exports, renders and playblasts sit beside `Scenefiles/`.
+- `04_Resources/`: shared textures and HDAs.
+- `notes/`: `LOG.md` and render logs.
+{%- else %}
+```
+ref/      references and inputs: read, never write
+assets/   textures, models and HDRIs the scenes use
+scenes/   <app>/<project>_<task>_v0001.<ext>
+scripts/  Python and VEX written for this project
+cache/    sims and geometry caches, regenerable
+render/   <task>/v0001/<project>_<task>_v0001.1001.exr
+export/   finished deliverables
+notes/    LOG.md and render logs
+```
+
+Names are lowercase with underscores. Versions have four digits, frames are
+`name.1001.exr`. A render's version folder matches the scene version that made
+it.
+{%- endif %}
+{%- if remarkable_folder %}
+
+## Notes outside this folder
+
+Sandro's handwritten notes and sketches for this project are on his
+reMarkable, in the `{{ remarkable_folder }}` folder. The `remarkable` MCP server
+reads them. A decision may exist only there: read the notes, or ask, before
+assuming.
+{%- endif %}

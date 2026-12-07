@@ -1,3 +1,52 @@
 # AllesGlatt
 
-The Copier template for Sandro's local 3D and VFX project folders.
+The base Sandro's local 3D and VFX project folders are set up from and kept in
+step with. It gives each project the agent layer: what agents may do in
+Houdini, Maya, Blender and DaVinci Resolve, which MCP servers they reach, and
+git for the project's text files. It is a [Copier](https://copier.readthedocs.io)
+template. It is the 3D sibling of
+[AllesSandro](https://github.com/sandrogekeler/AllesSandro), which sets up code
+repos.
+
+A project stays a local folder: no GitHub repo, no CI. Where
+[Prism Pipeline](https://prism-pipeline.com) runs the project, Prism owns the
+folders, names and versions, and the template adds only the agent layer.
+
+## What a project gets
+
+| File | Tier | What it does |
+|---|---|---|
+| `.claude/settings.json` | Locked | Asks before deletes, moves, code run inside an app, renders and cooks. Blocks reading scene files as text and the paid tools. |
+| `.mcp.json` | Locked | The Houdini, Blender and reMarkable MCP servers, at pinned versions |
+| `.claude/rules/working.md` | Locked | How an agent works in a 3D app: version up, never overwrite, renders only after a yes |
+| `.claude/rules/writing.md`, `simplicity.md` | Locked | AllesSandro's copies, unchanged |
+| `.claude/rules/template-files.md` | Locked | Which files are locked, and how to update |
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Seeded | The project's own agent file, and the two that import it |
+| `.gitignore` | Seeded | An allowlist: git tracks text only |
+| `notes/LOG.md` | Seeded | One line per agent session |
+| `ref/`, `assets/`, `scenes/`, … | Seeded | The folder layout, only for a project without Prism |
+
+**Locked** files are re-applied on every update; a local edit shows as a merge
+conflict. **Seeded** files are written once and then belong to the project. The
+seeded list is `_skip_if_exists` in [`copier.yml`](copier.yml).
+
+## Questions
+
+`pipeline` (Prism or plain folders), `apps` (which of the four apps the project
+uses), and `remarkable_folder` (where its handwritten notes live). The answers
+are stored in each project's `.copier-answers.yml`.
+
+## Docs
+
+- [docs/adopting.md](docs/adopting.md): set up a new project, or connect an existing one
+- [docs/updating.md](docs/updating.md): release a template change, and update a project
+- [docs/machine-setup.md](docs/machine-setup.md): install what the MCP servers connect to, once per computer
+
+## Layout
+
+```
+copier.yml       questions, seeded list
+template/        what a project receives
+containers/      the reMarkable MCP server's image
+tests/           render and update tests (run in CI)
+```
