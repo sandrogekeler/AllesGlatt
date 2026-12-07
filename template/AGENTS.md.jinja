@@ -40,12 +40,12 @@ Names are lowercase with underscores. Versions have four digits, frames are
 `name.1001.exr`. A render's version folder matches the scene version that made
 it.
 {%- endif %}
-{%- if remarkable_folder %}
+{%- if remarkable_path %}
 
 ## Notes outside this folder
 
 Sandro's handwritten notes and sketches for this project are on his
-reMarkable, in the `{{ remarkable_folder }}` folder. The `remarkable` MCP server
+reMarkable, in `{{ remarkable_path }}`. The `remarkable` MCP server
 reads them. A decision may exist only there: read the notes, or ask, before
 assuming.
 {%- endif %}

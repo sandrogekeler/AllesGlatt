@@ -33,7 +33,7 @@ seeded list is `_skip_if_exists` in [`copier.yml`](copier.yml).
 ## Questions
 
 `pipeline` (Prism or plain folders), `apps` (which of the four apps the project
-uses), and `remarkable_folder` (where its handwritten notes live). The answers
+uses), and `remarkable_path` (where its handwritten notes live). The answers
 are stored in each project's `.copier-answers.yml`.
 
 ## Docs

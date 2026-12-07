@@ -18,7 +18,8 @@
       "args": [
         "run", "--rm", "-i",
         "--secret", "remarkable_token,type=env,target=REMARKABLE_TOKEN",
-        "-e", "REMARKABLE_ROOT_PATH=/{{ remarkable_folder }}",
+        "-e", "REMARKABLE_ROOT_PATH={{ remarkable_path }}",
+        "-e", "REMARKABLE_SYNC_WORKERS=4",
         "-v", "remarkable-cache:/home/app/.remarkable/cache",
         "localhost/remarkable-mcp:2.1.0",
         "--read-only"

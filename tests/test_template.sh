@@ -33,7 +33,7 @@ check_project() { # dir
 }
 
 echo "== prism, every app, reMarkable"
-render prism
+render prism -d remarkable_path=/Work/Projects/Skverna
 check_project "$WORK/out/prism"
 for s in houdini blender remarkable; do grep -q "\"$s\":" "$WORK/out/prism/.mcp.json" || fail "no $s server"; done
 for d in scenes cache render; do [ ! -e "$WORK/out/prism/$d" ] || fail "prism project has $d/"; done
@@ -41,7 +41,7 @@ grep -q 'Prism finds files' "$WORK/out/prism/.claude/rules/working.md" || fail "
 echo "ok  prism"
 
 echo "== plain folders, no MCP"
-render plain -d pipeline=none -d 'apps=[maya, resolve]' -d remarkable_folder=
+render plain -d pipeline=none -d 'apps=[maya, resolve]' -d remarkable_path=
 check_project "$WORK/out/plain"
 [ ! -e "$WORK/out/plain/.mcp.json" ] || fail "plain has .mcp.json"
 for d in ref assets scenes scripts cache render export; do [ -d "$WORK/out/plain/$d" ] || fail "plain has no $d/"; done
@@ -50,7 +50,7 @@ if grep -q 'mcp__' "$WORK/out/plain/.claude/settings.json"; then fail "plain has
 echo "ok  plain"
 
 echo "== houdini alone"
-render houdini -d 'apps=[houdini]' -d remarkable_folder=
+render houdini -d 'apps=[houdini]' -d remarkable_path=
 check_project "$WORK/out/houdini"
 if grep -q 'blender\|remarkable' "$WORK/out/houdini/.mcp.json"; then fail "houdini project has other servers"; fi
 echo "ok  houdini"

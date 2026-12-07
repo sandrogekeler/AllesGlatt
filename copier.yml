@@ -50,10 +50,11 @@ apps:
     DaVinci Resolve: resolve
   default: "[houdini, maya, blender, resolve]"
 
-remarkable_folder:
+remarkable_path:
   type: str
-  help: reMarkable folder holding this project's notes (empty for none)
-  default: "{{ project_name }}"
+  help: Full path of the reMarkable folder with this project's notes, such as /Work/Projects/Skverna (empty for none)
+  default: ""
+  validator: "{% if remarkable_path and not remarkable_path.startswith('/') %}Start with /{% endif %}"
 
 # Not asked: the MCP servers the answers above call for, read by .mcp.json and
 # .claude/settings.json.
@@ -61,4 +62,4 @@ mcp_servers:
   type: yaml
   when: false
   default: >-
-    [{{ ((['houdini'] if 'houdini' in apps else []) + (['blender'] if 'blender' in apps else []) + (['remarkable'] if remarkable_folder else [])) | join(', ') }}]
+    [{{ ((['houdini'] if 'houdini' in apps else []) + (['blender'] if 'blender' in apps else []) + (['remarkable'] if remarkable_path else [])) | join(', ') }}]
