@@ -4,8 +4,9 @@
 
 1. Change `template/` or `copier.yml` in a pull request. CI renders each kind
    of project and simulates an update.
-2. After merge, tag `main`: `git tag vX.Y.Z && git push origin vX.Y.Z`. A
-   removed question or a renamed locked file bumps the major version.
+2. After merge, run Actions > Tag > Run workflow with the version, such as
+   `0.2.0`. It tags `main` without a release. A removed question or a renamed
+   locked file bumps the major version.
 
 Copier updates to the newest tag, so an untagged change reaches no project.
 
