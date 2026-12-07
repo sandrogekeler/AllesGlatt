@@ -19,6 +19,7 @@ _skip_if_exists:
   - GEMINI.md
   - .gitignore
   - notes/LOG.md
+  - notes/ASSETS.md
   - "**/.gitkeep"
 
 project_name:
@@ -55,6 +56,11 @@ remarkable_path:
   help: Full path of the reMarkable folder with this project's notes, such as /Work/Projects/Skverna (empty for none)
   default: ""
   validator: "{% if remarkable_path and not remarkable_path.startswith('/') %}Start with /{% endif %}"
+
+storage_path:
+  type: str
+  help: Where the full project or its backup lives, such as an external drive (empty for none)
+  default: ""
 
 # Not asked: the MCP servers the answers above call for, read by .mcp.json and
 # .claude/settings.json.

@@ -40,6 +40,14 @@ Names are lowercase with underscores. Versions have four digits, frames are
 `name.1001.exr`. A render's version folder matches the scene version that made
 it.
 {%- endif %}
+{%- if storage_path %}
+
+## Storage
+
+The full project and its backup are on `{{ storage_path }}`. This folder can be
+a partial working copy: a file missing here may be there. Ask before copying
+between the two.
+{%- endif %}
 {%- if remarkable_path %}
 
 ## Notes outside this folder

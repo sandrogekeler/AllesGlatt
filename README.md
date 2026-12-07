@@ -23,7 +23,7 @@ folders, names and versions, and the template adds only the agent layer.
 | `.claude/rules/template-files.md` | Locked | Which files are locked, and how to update |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Seeded | The project's own agent file, and the two that import it |
 | `.gitignore` | Seeded | An allowlist: git tracks text only |
-| `notes/LOG.md` | Seeded | One line per agent session |
+| `notes/LOG.md`, `notes/ASSETS.md` | Seeded | One line per agent session; the source and licence of every downloaded asset |
 | `ref/`, `assets/`, `scenes/`, … | Seeded | The folder layout, only for a project without Prism |
 
 **Locked** files are re-applied on every update; a local edit shows as a merge
@@ -33,7 +33,8 @@ seeded list is `_skip_if_exists` in [`copier.yml`](copier.yml).
 ## Questions
 
 `pipeline` (Prism or plain folders), `apps` (which of the four apps the project
-uses), and `remarkable_path` (where its handwritten notes live). The answers
+uses), `storage_path` (where the full project or its backup lives) and
+`remarkable_path` (where its handwritten notes live). The answers
 are stored in each project's `.copier-answers.yml`.
 
 ## Docs

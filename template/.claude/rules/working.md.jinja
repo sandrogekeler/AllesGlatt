@@ -17,8 +17,12 @@ these rules hold where `.claude/settings.json` cannot.
 
 ## Scenes and files
 
-- Before changing a saved scene, save it as the next version (`_v0006` to
-  `_v0007`) and work in that. Never save over a version.
+- Changes in the open scene are undone with Ctrl+Z and need no new version.
+  Save only when Sandro asks, or before an experimental or destructive change.
+  Then save as the next version (`_v0006` to `_v0007`), never over one.
+- Never save a scene that holds unsaved changes you did not make: ask first.
+- Open a scene only in the app version it was saved with: a newer one upgrades
+  the file. When the version differs, ask.
 {%- if pipeline == 'prism' %}
 - Version up through Prism, so it writes the version's `versioninfo.json`. When
   Prism cannot be reached from the app, ask.
@@ -34,6 +38,8 @@ these rules hold where `.claude/settings.json` cannot.
   `grep -r` over scene or cache folders; exclude scene formats from a search.
 - Files from outside (downloaded scenes, HDAs, add-ons, scripts) can run code.
   Never open one with auto-run on, or run its scripts, without asking.
+- Before using a downloaded asset, add it to `notes/ASSETS.md`: its source and
+  its licence. No licence, no use.
 - Commit the text you changed (scripts, notes, configs) with git. Git tracks
   text only and has no remote.
 

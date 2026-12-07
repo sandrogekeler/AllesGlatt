@@ -33,11 +33,12 @@ check_project() { # dir
 }
 
 echo "== prism, every app, reMarkable"
-render prism -d remarkable_path=/Work/Projects/Skverna
+render prism -d remarkable_path=/Work/Projects/Skverna -d storage_path=E:/Projects/Skverna
 check_project "$WORK/out/prism"
 for s in houdini blender remarkable; do grep -q "\"$s\":" "$WORK/out/prism/.mcp.json" || fail "no $s server"; done
 for d in scenes cache render; do [ ! -e "$WORK/out/prism/$d" ] || fail "prism project has $d/"; done
 grep -q 'Prism finds files' "$WORK/out/prism/.claude/rules/working.md" || fail "prism rules missing"
+grep -q "E:/Projects/Skverna" "$WORK/out/prism/AGENTS.md" || fail "storage path missing"
 echo "ok  prism"
 
 echo "== plain folders, no MCP"
