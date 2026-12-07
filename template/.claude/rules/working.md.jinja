@@ -55,6 +55,15 @@ these rules hold where `.claude/settings.json` cannot.
 - Commit the text you changed (scripts, notes, configs) with git. Git tracks
   text only and has no remote.
 
+## Scene standard
+
+- 1 unit is 1 metre in every app.{% if 'maya' in apps %} Maya defaults to centimetres: set metres.{% endif %}
+- Y is up.{% if 'blender' in apps %} Blender stays Z-up and converts on export.{% endif %} A USD
+  export authors `metersPerUnit = 1` and `upAxis = "Y"`.
+- Frames start at 1001.
+- Colour comes from one OCIO config, named by the `OCIO` environment variable.
+- Frame rate and resolution come from {% if pipeline == 'prism' %}`00_Pipeline/pipeline.json`{% else %}`AGENTS.md`{% endif %}.
+
 ## Renders, sims and caches
 
 - Never start a render, sim or cache on your own. Each one needs Sandro's yes in

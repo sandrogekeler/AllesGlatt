@@ -51,9 +51,10 @@ if grep -q 'mcp__' "$WORK/out/plain/.claude/settings.json"; then fail "plain has
 echo "ok  plain"
 
 echo "== houdini alone"
-render houdini -d 'apps=[houdini]' -d remarkable_path=
+render houdini -d 'apps=[houdini]' -d remarkable_path= -d houdini_licence=commercial
 check_project "$WORK/out/houdini"
 if grep -q 'blender\|remarkable' "$WORK/out/houdini/.mcp.json"; then fail "houdini project has other servers"; fi
+grep -q "Houdini FX or Core" "$WORK/out/houdini/AGENTS.md" || fail "licence not rendered"
 echo "ok  houdini"
 
 echo "== allowlist .gitignore tracks text only"

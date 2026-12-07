@@ -51,6 +51,33 @@ apps:
     DaVinci Resolve: resolve
   default: "[houdini, maya, blender, resolve]"
 
+houdini_licence:
+  type: str
+  help: Houdini licence
+  choices:
+    Indie (.hiplc): indie
+    FX or Core (commercial, .hip): commercial
+  default: indie
+  when: "{{ 'houdini' in apps }}"
+
+maya_licence:
+  type: str
+  help: Maya licence
+  choices:
+    Maya Indie: indie
+    Maya: full
+  default: indie
+  when: "{{ 'maya' in apps }}"
+
+resolve_edition:
+  type: str
+  help: DaVinci Resolve edition
+  choices:
+    Free: free
+    Studio: studio
+  default: free
+  when: "{{ 'resolve' in apps }}"
+
 remarkable_path:
   type: str
   help: Full path of the reMarkable folder with this project's notes, such as /Work/Projects/Skverna (empty for none)
