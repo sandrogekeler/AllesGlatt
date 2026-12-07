@@ -30,8 +30,9 @@ these rules hold where `.claude/settings.json` cannot.
   folder; create entities through Prism. Change `00_Pipeline/pipeline.json`
   only through Prism's Project Settings.
 {%- endif %}
-- Paths inside a scene are relative, never a drive letter, so the project
-  opens from any drive and on either machine.
+- A path you write into a scene is relative, so the project opens from any
+  drive and on either machine. Absolute paths already in a scene stay as they
+  are unless Sandro asks.
 {%- if 'houdini' in apps %}
   Houdini: `$HIP` for files beside the scene, `$JOB` (the project root) for the
   rest. Never `$PRISM_JOB`: it is unset without Prism.
