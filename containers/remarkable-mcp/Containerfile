@@ -1,0 +1,22 @@
+# reMarkable MCP server (cloud mode, read-only) for Claude Code.
+# Build:  podman build -t localhost/remarkable-mcp:2.1.0 containers/remarkable-mcp
+# The token is never baked in: it arrives at run time from the Podman secret
+# "remarkable_token" as the REMARKABLE_TOKEN environment variable.
+FROM docker.io/library/python:3.12-slim
+
+ARG REMARKABLE_MCP_VERSION=2.1.0
+
+RUN pip install --no-cache-dir "remarkable-mcp==${REMARKABLE_MCP_VERSION}" \
+ && useradd --create-home --uid 1000 app
+
+USER app
+WORKDIR /home/app
+# Blob cache lives here; mount the "remarkable-cache" volume on it to keep it between runs.
+RUN mkdir -p /home/app/.remarkable/cache
+
+ENV REMARKABLE_READ_ONLY=1 \
+    REMARKABLE_DISABLE_CLOUD_FALLBACK=1 \
+    PYTHONUNBUFFERED=1
+
+ENTRYPOINT ["remarkable-mcp"]
+CMD ["--read-only"]

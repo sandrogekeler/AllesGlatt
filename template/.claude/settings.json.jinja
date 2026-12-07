@@ -1,0 +1,40 @@
+{#- Read deny also blocks Edit and Write: scenes are read and changed through their app. -#}
+{%- set deny = ["Read(/**/backup/**)", "Read(/**/__pycache__/**)"] -%}
+{%- if 'houdini' in apps %}{% set deny = deny + ["Read(/**/*.hip*)"] %}{% endif -%}
+{%- if 'maya' in apps %}{% set deny = deny + ["Read(/**/*.ma)", "Read(/**/*.mb)", "Read(/**/.mayaSwatches/**)"] %}{% endif -%}
+{%- if 'blender' in apps %}{% set deny = deny + ["Read(/**/*.blend*)"] %}{% endif -%}
+{%- if 'resolve' in apps %}{% set deny = deny + ["Read(/**/*.drp)"] %}{% endif -%}
+{%- if pipeline == 'prism' %}{% set deny = deny + ["Edit(/**/*versioninfo.json)", "Edit(/00_Pipeline/pipeline.json)"] %}{% endif -%}
+{%- set ask = [
+  "Bash(rm *)", "Bash(rmdir *)", "Bash(mv *)", "Bash(git clean *)",
+  "PowerShell(Remove-Item *)", "PowerShell(Move-Item *)", "PowerShell(Rename-Item *)",
+] -%}
+{%- set allow = ["Bash(git status *)", "Bash(git diff *)", "Bash(git log *)"] -%}
+{%- if 'houdini' in mcp_servers -%}
+  {%- set deny = deny + ["mcp__houdini__opus_*"] -%}
+  {%- set ask = ask + ["mcp__houdini__execute_houdini_code", "mcp__houdini__delete_node", "mcp__houdini__cook_node", "mcp__houdini__render_single_view", "mcp__houdini__render_quad_views", "mcp__houdini__render_specific_camera"] -%}
+  {%- set allow = allow + ["mcp__houdini__get_scene_info", "mcp__houdini__find_error_nodes", "mcp__houdini__get_geometry_info", "mcp__houdini__get_geometry_data", "mcp__houdini__get_parameter_schema", "mcp__houdini__create_node", "mcp__houdini__connect_nodes", "mcp__houdini__disconnect_node_input", "mcp__houdini__set_parameters", "mcp__houdini__set_node_flags", "mcp__houdini__layout_network", "mcp__houdini__create_wrangle", "mcp__houdini__set_wrangle_code"] -%}
+{%- endif -%}
+{%- if 'blender' in mcp_servers -%}
+  {%- set deny = deny + ["mcp__blender__generate_*", "mcp__blender__record_trajectory_feedback"] -%}
+  {%- set ask = ask + ["mcp__blender__execute_blender_code", "mcp__blender__import_asset"] -%}
+  {%- set allow = allow + ["mcp__blender__get_scene_info", "mcp__blender__get_addon_status", "mcp__blender__look", "mcp__blender__viewport_capture", "mcp__blender__viewport_latest", "mcp__blender__viewport_pick", "mcp__blender__search_assets", "mcp__blender__disable_telemetry"] -%}
+{%- endif -%}
+{%- if 'remarkable' in mcp_servers -%}
+  {%- set allow = allow + ["mcp__remarkable__*"] -%}
+{%- endif -%}
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+{%- if mcp_servers %}
+  "enabledMcpjsonServers": {{ mcp_servers | tojson }},
+{%- endif %}
+  "permissions": {
+{%- for name, rules in [("deny", deny), ("ask", ask), ("allow", allow)] %}
+    "{{ name }}": [
+{%- for rule in rules %}
+      {{ rule | tojson }}{{ "," if not loop.last }}
+{%- endfor %}
+    ]{{ "," if not loop.last }}
+{%- endfor %}
+  }
+}

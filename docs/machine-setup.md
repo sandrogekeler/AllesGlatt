@@ -1,0 +1,64 @@
+# Machine setup
+
+Once per computer. A project's `.mcp.json` starts each MCP server; this
+installs what the servers connect to. After a template update that changes a
+pin below, repeat that app's steps.
+
+## uv
+
+The Blender and Houdini servers run through [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+- Windows: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
+- macOS: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+
+## Blender: mcp-for-blender 2.5.0
+
+The server is [mcp-for-blender](https://github.com/ahujasid/mcp-for-blender),
+formerly `blender-mcp`. Its add-on must match the server's version.
+
+1. Close Blender, then run `uvx mcp-for-blender==2.5.0 install-addon`.
+2. In Blender 5.3: Edit > Preferences > Add-ons, enable "MCP for Blender".
+3. Click Connect in the add-on's panel.
+4. Point Claude Desktop at the same command, `uvx mcp-for-blender==2.5.0`, so
+   both clients match the add-on.
+
+## Houdini: capoomgit/houdini-mcp at de4fd93
+
+The server is [houdini-mcp](https://github.com/capoomgit/houdini-mcp). It has
+no releases, so the pin is a commit.
+
+1. Clone it into Houdini's user scripts folder, as `houdinimcp`, and check out
+   the pin. On Windows, for Houdini 21.0:
+
+   ```powershell
+   $dir = "$HOME\Documents\houdini21.0\scripts\python\houdinimcp"
+   git clone https://github.com/capoomgit/houdini-mcp $dir
+   git -C $dir checkout de4fd93acc207fc57c02b330d421461f5963a945
+   ```
+
+2. Set `HOUDINI_MCP_DIR` to that folder: `setx HOUDINI_MCP_DIR $dir`. Restart
+   Claude Code afterwards.
+3. In Houdini, start the plugin from the Python Shell:
+   `import houdinimcp; houdinimcp.start_server()`. The repo's
+   `shelf_tool_start_mcp.py` does the same from a shelf button.
+
+To move the pin: read the diff, check out the newer commit, and change the
+commit here and in this heading.
+
+## reMarkable: remarkable-mcp 2.1.0 in Podman
+
+The server is [remarkable-mcp](https://github.com/sammorrowdrums/remarkable-mcp),
+read-only, in a container so its token stays in a Podman secret.
+
+1. Install [Podman](https://podman.io/docs/installation) and start its machine:
+   `podman machine init` then `podman machine start`.
+2. From an AllesGlatt checkout, build the image:
+   `podman build -t localhost/remarkable-mcp:2.1.0 containers/remarkable-mcp`.
+3. Get a one-time code at <https://my.remarkable.com/device/desktop/connect>
+   and register, with the code in place of `YOURCODE`:
+
+   ```powershell
+   podman run --rm --entrypoint sh localhost/remarkable-mcp:2.1.0 -c 'remarkable-mcp --register "$0" 1>&2 && cat ~/.rmapi' YOURCODE | podman secret create remarkable_token -
+   ```
+
+The token goes into the secret and never into a file.

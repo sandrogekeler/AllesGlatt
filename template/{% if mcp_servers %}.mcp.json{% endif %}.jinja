@@ -1,0 +1,31 @@
+{
+  "mcpServers": {
+{%- for name in mcp_servers %}
+{%- if name == 'houdini' %}
+    "houdini": {
+      "command": "uv",
+      "args": ["run", "--directory", "${HOUDINI_MCP_DIR}", "python", "houdini_mcp_server.py"]
+    }
+{%- elif name == 'blender' %}
+    "blender": {
+      "command": "uvx",
+      "args": ["mcp-for-blender==2.5.0"],
+      "env": { "DISABLE_TELEMETRY": "true", "BLENDER_MCP_SAFE_MODE": "1" }
+    }
+{%- elif name == 'remarkable' %}
+    "remarkable": {
+      "command": "podman",
+      "args": [
+        "run", "--rm", "-i",
+        "--secret", "remarkable_token,type=env,target=REMARKABLE_TOKEN",
+        "-e", "REMARKABLE_ROOT_PATH={{ remarkable_path }}",
+        "-e", "REMARKABLE_SYNC_WORKERS=4",
+        "-v", "remarkable-cache:/home/app/.remarkable/cache",
+        "localhost/remarkable-mcp:2.1.0",
+        "--read-only"
+      ]
+    }
+{%- endif %}{{ "," if not loop.last }}
+{%- endfor %}
+  }
+}
