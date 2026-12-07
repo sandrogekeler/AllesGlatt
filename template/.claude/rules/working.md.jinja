@@ -30,6 +30,18 @@ these rules hold where `.claude/settings.json` cannot.
   folder; create entities through Prism. Change `00_Pipeline/pipeline.json`
   only through Prism's Project Settings.
 {%- endif %}
+- Paths inside a scene are relative, never a drive letter, so the project
+  opens from any drive and on either machine.
+{%- if 'houdini' in apps %}
+  Houdini: `$HIP` for files beside the scene, `$JOB` (the project root) for the
+  rest. Never `$PRISM_JOB`: it is unset without Prism.
+{%- endif %}
+{%- if 'maya' in apps %}
+  Maya: set the project to the project root and keep files under its folders.
+{%- endif %}
+{%- if 'blender' in apps %}
+  Blender: `//` paths, relative to the .blend file.
+{%- endif %}
 - Never delete, move or rename a file without Sandro's yes in this session.
   Clearing a cache is a delete. Before asking, list what would go, with sizes.
   Paths a scene references change inside the app, never on disk.
