@@ -23,10 +23,10 @@ _skip_if_exists:
   - "**/.gitkeep"
 
 # Shown before the first question: clears the screen and names the template.
-_message_before_copy: "\e[2J\e[H\n  AllesGlatt  ·  new 3D project\n  Enter keeps the default in brackets.\n"
+_message_before_copy: "\e[2J\e[H\nAllesGlatt · new 3D project\nCtrl+C stops without writing anything.\n"
 _message_after_copy: |
 
-  Done. Next, in {{ _copier_conf.dst_path }}:
+  Done. Next, in this folder:
 
     git init && git add -A && git commit -m "Set up from AllesGlatt"
 
@@ -62,7 +62,7 @@ pipeline:
 apps:
   type: str
   qmark: "›"
-  help: Apps (space to toggle)
+  help: Apps
   multiselect: true
   choices:
     Houdini: houdini
