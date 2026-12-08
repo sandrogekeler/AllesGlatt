@@ -43,7 +43,7 @@ grep -q "Tester.s yes" "$WORK/out/prism/.claude/rules/working.md" || fail "owner
 echo "ok  prism"
 
 echo "== plain folders, no MCP"
-render plain -d pipeline=none -d 'apps=[maya, resolve]' -d remarkable_path=
+render plain -d pipeline=none -d use_houdini=false -d use_blender=false -d remarkable_path=
 check_project "$WORK/out/plain"
 [ ! -e "$WORK/out/plain/.mcp.json" ] || fail "plain has .mcp.json"
 for d in ref assets scenes scripts cache render export; do [ -d "$WORK/out/plain/$d" ] || fail "plain has no $d/"; done
@@ -52,7 +52,7 @@ if grep -q 'mcp__' "$WORK/out/plain/.claude/settings.json"; then fail "plain has
 echo "ok  plain"
 
 echo "== houdini alone"
-render houdini -d 'apps=[houdini]' -d remarkable_path= -d houdini_licence=commercial
+render houdini -d use_maya=false -d use_blender=false -d use_resolve=false -d remarkable_path= -d houdini_licence=commercial
 check_project "$WORK/out/houdini"
 if grep -q 'blender\|remarkable' "$WORK/out/houdini/.mcp.json"; then fail "houdini project has other servers"; fi
 grep -q "Houdini FX or Core" "$WORK/out/houdini/AGENTS.md" || fail "licence not rendered"

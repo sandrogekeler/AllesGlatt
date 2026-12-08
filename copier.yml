@@ -59,17 +59,36 @@ pipeline:
     Plain folders: none
   default: prism
 
-apps:
-  type: str
+use_houdini:
+  type: bool
   qmark: "›"
-  help: Apps
-  multiselect: true
-  choices:
-    Houdini: houdini
-    Maya: maya
-    Blender: blender
-    DaVinci Resolve: resolve
-  default: "[houdini, maya, blender, resolve]"
+  help: Use Houdini?
+  default: true
+
+use_maya:
+  type: bool
+  qmark: "›"
+  help: Use Maya?
+  default: true
+
+use_blender:
+  type: bool
+  qmark: "›"
+  help: Use Blender?
+  default: true
+
+use_resolve:
+  type: bool
+  qmark: "›"
+  help: Use DaVinci Resolve?
+  default: true
+
+# Not asked: the apps chosen above, as one list the templates read.
+apps:
+  type: yaml
+  when: false
+  default: >-
+    [{{ ((['houdini'] if use_houdini else []) + (['maya'] if use_maya else []) + (['blender'] if use_blender else []) + (['resolve'] if use_resolve else [])) | join(', ') }}]
 
 houdini_licence:
   type: str
