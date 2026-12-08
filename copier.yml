@@ -62,7 +62,7 @@ pipeline:
 apps:
   type: str
   qmark: "›"
-  help: Apps
+  help: "Apps (Space ticks or unticks, Enter continues)"
   multiselect: true
   choices:
     Houdini: houdini
