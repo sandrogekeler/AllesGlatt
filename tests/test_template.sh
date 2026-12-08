@@ -24,7 +24,7 @@ git -C "$WORK/tpl" tag -f v0.0.1 >/dev/null
 
 render() { # name, extra -d args...
   local name=$1; shift
-  copier copy -q --trust --defaults --vcs-ref v0.0.1 -d project_name="Test $name" "$@" "$WORK/tpl" "$WORK/out/$name" >/dev/null
+  copier copy -q --trust --defaults --vcs-ref v0.0.1 -d owner=Tester -d project_name="Test $name" "$@" "$WORK/tpl" "$WORK/out/$name" >/dev/null
 }
 
 check_project() { # dir
@@ -39,6 +39,7 @@ for s in houdini blender remarkable; do grep -q "\"$s\":" "$WORK/out/prism/.mcp.
 for d in scenes cache render; do [ ! -e "$WORK/out/prism/$d" ] || fail "prism project has $d/"; done
 grep -q 'Prism finds files' "$WORK/out/prism/.claude/rules/working.md" || fail "prism rules missing"
 grep -q "E:/Projects/Skverna" "$WORK/out/prism/AGENTS.md" || fail "storage path missing"
+grep -q "Tester.s yes" "$WORK/out/prism/.claude/rules/working.md" || fail "owner name missing"
 echo "ok  prism"
 
 echo "== plain folders, no MCP"

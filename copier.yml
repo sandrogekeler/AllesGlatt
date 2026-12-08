@@ -1,4 +1,4 @@
-# AllesGlatt: the Copier template Sandro's local 3D and VFX project folders are
+# AllesGlatt: the Copier template local 3D and VFX project folders are
 # created from and kept up to date with. See README.md for the model and docs/
 # for the steps.
 #
@@ -22,27 +22,47 @@ _skip_if_exists:
   - notes/ASSETS.md
   - "**/.gitkeep"
 
+# Shown before the first question: clears the screen and names the template.
+_message_before_copy: "\e[2J\e[H\n  AllesGlatt  ·  new 3D project\n  Enter keeps the default in brackets.\n"
+_message_after_copy: |
+
+  Done. Next, in {{ _copier_conf.dst_path }}:
+
+    git init && git add -A && git commit -m "Set up from AllesGlatt"
+
+  Then fill the TODO lines in AGENTS.md.
+
+owner:
+  type: str
+  qmark: "›"
+  help: Your name, as agents call you
+  validator: "{% if not owner.strip() %}Required{% endif %}"
+
 project_name:
   type: str
+  qmark: "›"
   help: Project name
   validator: "{% if not project_name.strip() %}Required{% endif %}"
 
 description:
   type: str
-  help: One line on what the project is
+  qmark: "›"
+  help: One line on the project
   default: ""
 
 pipeline:
   type: str
-  help: Is the folder a Prism Pipeline project?
+  qmark: "›"
+  help: Folder layout
   choices:
-    Prism Pipeline (Prism owns folders, names and versions): prism
-    Plain folders (the template's own layout): none
+    Prism Pipeline: prism
+    Plain folders: none
   default: prism
 
 apps:
   type: str
-  help: Apps the project uses (Houdini and Blender also get their MCP server)
+  qmark: "›"
+  help: Apps (space to toggle)
   multiselect: true
   choices:
     Houdini: houdini
@@ -53,15 +73,17 @@ apps:
 
 houdini_licence:
   type: str
+  qmark: "›"
   help: Houdini licence
   choices:
     Indie (.hiplc): indie
-    FX or Core (commercial, .hip): commercial
+    FX or Core (.hip): commercial
   default: indie
   when: "{{ 'houdini' in apps }}"
 
 maya_licence:
   type: str
+  qmark: "›"
   help: Maya licence
   choices:
     Maya Indie: indie
@@ -71,6 +93,7 @@ maya_licence:
 
 resolve_edition:
   type: str
+  qmark: "›"
   help: DaVinci Resolve edition
   choices:
     Free: free
@@ -78,16 +101,20 @@ resolve_edition:
   default: free
   when: "{{ 'resolve' in apps }}"
 
-remarkable_path:
-  type: str
-  help: Full path of the reMarkable folder with this project's notes, such as /Work/Projects/Skverna (empty for none)
-  default: ""
-  validator: "{% if remarkable_path and not remarkable_path.startswith('/') %}Start with /{% endif %}"
-
 storage_path:
   type: str
-  help: Where the full project or its backup lives, such as an external drive (empty for none)
+  qmark: "›"
+  help: Where the full project or its backup lives (empty for none)
+  placeholder: E:/Projects/Skverna
   default: ""
+
+remarkable_path:
+  type: str
+  qmark: "›"
+  help: reMarkable folder with this project's notes (empty for none)
+  placeholder: /Work/Projects/Skverna
+  default: ""
+  validator: "{% if remarkable_path and not remarkable_path.startswith('/') %}Start with /{% endif %}"
 
 # Not asked: the MCP servers the answers above call for, read by .mcp.json and
 # .claude/settings.json.

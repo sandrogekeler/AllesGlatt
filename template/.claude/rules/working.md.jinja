@@ -1,7 +1,7 @@
 # Working in a 3D project
 
 An agent works inside a running 3D app through its MCP server. The code tools
-run Python with Sandro's rights, out of reach of Claude Code's file checks, so
+run Python with {{ owner }}'s rights, out of reach of Claude Code's file checks, so
 these rules hold where `.claude/settings.json` cannot.
 
 ## Before changing anything
@@ -12,13 +12,13 @@ these rules hold where `.claude/settings.json` cannot.
   Build that and nothing more.
 - Read the open scene first (scene info, error nodes) and say what you will
   change.
-- One agent per app session. Never drive a session Sandro is working in without
-  asking.
+- One agent per app session. Never drive a session {{ owner }} is working in
+  without asking.
 
 ## Scenes and files
 
 - Changes in the open scene are undone with Ctrl+Z and need no new version.
-  Save only when Sandro asks, or before an experimental or destructive change.
+  Save only when {{ owner }} asks, or before an experimental or destructive change.
   Then save as the next version (`_v0006` to `_v0007`), never over one.
 - Never save a scene that holds unsaved changes you did not make: ask first.
 - Open a scene only in the app version `AGENTS.md` names: a newer one upgrades
@@ -31,7 +31,7 @@ these rules hold where `.claude/settings.json` cannot.
 {%- endif %}
 - A path you write into a scene is relative, so the project opens from any
   drive and on either machine. Absolute paths already in a scene stay as they
-  are unless Sandro asks.
+  are unless {{ owner }} asks.
 {%- if 'houdini' in apps %}
   Houdini: `$HIP` for files beside the scene, `$JOB` (the project root) for the
   rest. Never `$PRISM_JOB`: it is unset without Prism.
@@ -42,7 +42,7 @@ these rules hold where `.claude/settings.json` cannot.
 {%- if 'blender' in apps %}
   Blender: `//` paths, relative to the .blend file.
 {%- endif %}
-- Never delete, move or rename a file without Sandro's yes in this session.
+- Never delete, move or rename a file without {{ owner }}'s yes in this session.
   Clearing a cache is a delete. Before asking, list what would go, with sizes.
   Paths a scene references change inside the app, never on disk.
 - Run code in small steps: one change, check the result, then the next.
@@ -64,15 +64,14 @@ these rules hold where `.claude/settings.json` cannot.
 
 ## Renders, sims and caches
 
-- Never start a render, sim or cache on your own. Each one needs Sandro's yes in
-  this session, after he has seen the command, frame range, resolution and
+- Never start a render, sim or cache on your own. Each one needs {{ owner }}'s yes in
+  this session, given after seeing the command, frame range, resolution and
   output folder. A viewport screenshot to check your work needs none.
 - An approved job runs in the background, with its log in `notes/` and its
   frames in a new version folder. Report the command, the log and how to stop
   it. Never stop a job you did not start.
-- Stay inside the machine. The laptop has 32 GB RAM and 16 GB VRAM. The iMac has
-  16 GB RAM and 4 GB VRAM: preview there at half resolution and low samples.
-  One heavy job at a time. Check free disk space before a cache or render.
+- Stay inside the machine's RAM and VRAM, listed in `AGENTS.md`: on a small
+  machine, preview at half resolution and low samples. One heavy job at a time. Check free disk space before a cache or render.
 {%- if 'houdini' in apps %}
 - Houdini viewport checks pass `render_engine="opengl"` and a `render_path`
   inside the project, never the default `C:/temp/`.
