@@ -40,6 +40,7 @@ for d in scenes cache render; do [ ! -e "$WORK/out/prism/$d" ] || fail "prism pr
 grep -q 'Prism finds files' "$WORK/out/prism/.claude/rules/working.md" || fail "prism rules missing"
 grep -q "E:/Projects/Skverna" "$WORK/out/prism/AGENTS.md" || fail "storage path missing"
 grep -q "Tester.s yes" "$WORK/out/prism/.claude/rules/working.md" || fail "owner name missing"
+head -1 "$WORK/out/prism/.claude/rules/scripting.md" | grep -q "^---$" || fail "scripting rule is not path-scoped"
 echo "ok  prism"
 
 echo "== plain folders, no MCP"
