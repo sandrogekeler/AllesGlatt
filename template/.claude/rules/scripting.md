@@ -7,8 +7,9 @@ paths:
 
 # Scripts and tools
 
-- Write for the app version `AGENTS.md` names, in that app's own Python. Check
-  each call in that version's API docs (hou, maya.cmds, bpy).
+- Write for the app version `AGENTS.md` names, the oldest when it names
+  several, in that version's own Python. Check each call in that version's API
+  docs (hou, maya.cmds, bpy).
 - Project scripts live in `scripts/<app>/`. A tool a second project needs
   moves to its own repo, set up from AllesSandro, and is installed: Houdini by
   a package `.json`, Maya by a module `.mod`, Blender as an extension. Never

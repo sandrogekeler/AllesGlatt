@@ -27,17 +27,24 @@ formerly `blender-mcp`. Its add-on must match the server's version.
 The server is [houdini-mcp](https://github.com/capoomgit/houdini-mcp). It has
 no releases, so the pin is a commit.
 
-1. Clone it into Houdini's user scripts folder, as `houdinimcp`, and check out
-   the pin. On Windows, for Houdini 21.0:
+1. Clone it once, outside any Houdini version's folder, and add a
+   [package](https://www.sidefx.com/docs/houdini/ref/plugins.html) that puts
+   it on the path of every Houdini version. In PowerShell:
 
    ```powershell
-   $dir = "$HOME\Documents\houdini21.0\scripts\python\houdinimcp"
+   $root = "$HOME\houdini-mcp"
+   $dir = "$root\scripts\python\houdinimcp"
    git clone https://github.com/capoomgit/houdini-mcp $dir
    git -C $dir checkout de4fd93acc207fc57c02b330d421461f5963a945
+   New-Item -ItemType Directory -Force "$root\packages" | Out-Null
+   @{ hpath = $root.Replace('\', '/') } | ConvertTo-Json | Set-Content "$root\packages\houdinimcp.json"
+   setx HOUDINI_PACKAGE_DIR "$root\packages"
+   setx HOUDINI_MCP_DIR $dir
    ```
 
-2. Set `HOUDINI_MCP_DIR` to that folder: `setx HOUDINI_MCP_DIR $dir`. Restart
-   Claude Code afterwards.
+   If `HOUDINI_PACKAGE_DIR` is already set, copy `houdinimcp.json` into that
+   folder instead of the first `setx`.
+2. Restart Houdini and Claude Code.
 3. In Houdini, start the plugin from the Python Shell:
    `import houdinimcp; houdinimcp.start_server()`. The repo's
    `shelf_tool_start_mcp.py` does the same from a shelf button.
