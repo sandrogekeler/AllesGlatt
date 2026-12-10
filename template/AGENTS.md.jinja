@@ -50,13 +50,14 @@ names and versions. `00_Pipeline/pipeline.json` holds the project settings
   `Scenefiles/<department>/<task>/<entity>_<task>_v####.<ext>`, each beside its
   `versioninfo.json`. Exports, renders and playblasts sit beside `Scenefiles/`.
 - `04_Resources/`: shared textures and HDAs.
+- `scripts/<app>/`: Python and VEX written for this project.
 - `notes/`: `LOG.md` and render logs.
 {%- else %}
 ```
 ref/      references and inputs: read, never write
 assets/   textures, models and HDRIs the scenes use
 scenes/   <app>/<project>_<task>_v0001.<ext>
-scripts/  Python and VEX written for this project
+scripts/  <app>/ Python and VEX written for this project
 cache/    sims and geometry caches, regenerable
 render/   <task>/v0001/<project>_<task>_v0001.1001.exr
 export/   finished deliverables

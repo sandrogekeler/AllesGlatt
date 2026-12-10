@@ -16,12 +16,10 @@ paths:
 - A script's changes are one undo step: `hou.undos.group`, Maya
   `undoInfo(openChunk=True)` closed in a `finally`, a Blender operator with
   `'UNDO'` in `bl_options`.
-- Importing a module changes nothing. Running a script twice gives the same
-  scene: check before creating.
+- Importing a module changes nothing.
 - Standard library and the app's own modules only. Never `pip install` into an
   app's Python; a third-party module is a question.
 - Logic that does not need the app sits in its own module with a plain pytest
-  test. Code that needs the app is run in the open session and its result
-  looked at.
+  test. Code that needs the app is tried in the open session.
 - Headless Houdini and Maya runs (`hython`, `mayapy`) may take a licence: ask
   first. `blender -b` needs no yes.
