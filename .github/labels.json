@@ -3,37 +3,37 @@
     {
       "name": "type:bug",
       "color": "eb5757",
-      "description": "Existing behaviour is wrong."
-    },
-    {
-      "name": "type:chore",
-      "color": "8792a2",
-      "description": "No change a project sees: tests, CI, dependencies."
-    },
-    {
-      "name": "type:docs",
-      "color": "0b84a5",
-      "description": "Documentation only."
+      "description": "A rule, setting or file a project gets is wrong."
     },
     {
       "name": "type:feature",
       "color": "bb87fc",
-      "description": "New capability for projects made from the template."
+      "description": "Something new for projects made from the template."
     },
     {
-      "name": "area:template",
-      "color": "fef2c0",
-      "description": "copier.yml and the files under template/."
+      "name": "type:verify",
+      "color": "fbca04",
+      "description": "A claim to test on the real machine or app before relying on it."
     },
     {
       "name": "area:agents",
       "color": "f9e2ae",
-      "description": "Rules, settings and agent files a project gets."
+      "description": "Rules and permissions: .claude/rules and settings.json."
     },
     {
       "name": "area:mcp",
       "color": "c5def5",
-      "description": "MCP servers, their pins and machine setup."
+      "description": "MCP servers, their pins, machine setup and the container."
+    },
+    {
+      "name": "area:project",
+      "color": "fef2c0",
+      "description": "What a project keeps: AGENTS.md, notes, layout, the .gitignore allowlist."
+    },
+    {
+      "name": "area:questions",
+      "color": "d4c5f9",
+      "description": "copier.yml questions, prompts and answers."
     },
     {
       "name": "area:ci",
@@ -44,6 +44,31 @@
       "name": "area:docs",
       "color": "bfdadc",
       "description": "README and docs/."
+    },
+    {
+      "name": "app:houdini",
+      "color": "ff7043",
+      "description": "Houdini."
+    },
+    {
+      "name": "app:maya",
+      "color": "26a69a",
+      "description": "Maya."
+    },
+    {
+      "name": "app:blender",
+      "color": "ffa726",
+      "description": "Blender."
+    },
+    {
+      "name": "app:resolve",
+      "color": "5c6bc0",
+      "description": "DaVinci Resolve."
+    },
+    {
+      "name": "app:prism",
+      "color": "78909c",
+      "description": "Prism Pipeline."
     },
     {
       "name": "p0",
