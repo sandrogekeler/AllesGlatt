@@ -12,7 +12,7 @@ Needs [Copier](https://copier.readthedocs.io) 9.4 or later
 3. Start git and commit:
    `git init && git add -A && git commit -m "Set up from AllesGlatt"`.
    The `.gitignore` lets only text in.
-4. Fill in the line under the title in `AGENTS.md`.
+4. Fill in the TODO lines in `AGENTS.md`.
 5. Open Claude Code in the project root and trust the folder.
 
 The computer needs the one-time setup in [machine-setup.md](machine-setup.md).

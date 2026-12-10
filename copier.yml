@@ -1,5 +1,5 @@
-# AllesGlatt: the Copier template local 3D and VFX project folders are
-# created from and kept up to date with. See README.md for the model and docs/
+# AllesGlatt: the Copier template that sets up local 3D and VFX project folders
+# and keeps them up to date. See README.md for the model and docs/
 # for the steps.
 #
 #   new project:    copier copy https://github.com/sandrogekeler/AllesGlatt.git <folder>

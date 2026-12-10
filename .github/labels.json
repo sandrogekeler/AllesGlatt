@@ -1,0 +1,99 @@
+{
+  "labels": [
+    {
+      "name": "type:bug",
+      "color": "eb5757",
+      "description": "A rule, setting or file a project gets is wrong."
+    },
+    {
+      "name": "type:feature",
+      "color": "bb87fc",
+      "description": "Something new for projects made from the template."
+    },
+    {
+      "name": "type:verify",
+      "color": "fbca04",
+      "description": "A claim to test on the real machine or app before relying on it."
+    },
+    {
+      "name": "area:agents",
+      "color": "f9e2ae",
+      "description": "Rules and permissions: .claude/rules and settings.json."
+    },
+    {
+      "name": "area:mcp",
+      "color": "c5def5",
+      "description": "MCP servers, their pins, machine setup and the container."
+    },
+    {
+      "name": "area:project",
+      "color": "fef2c0",
+      "description": "What a project keeps: AGENTS.md, notes, layout, the .gitignore allowlist."
+    },
+    {
+      "name": "area:questions",
+      "color": "d4c5f9",
+      "description": "copier.yml questions, prompts and answers."
+    },
+    {
+      "name": "area:ci",
+      "color": "c5e8b7",
+      "description": "Template tests, CI and the tag workflow."
+    },
+    {
+      "name": "area:docs",
+      "color": "bfdadc",
+      "description": "README and docs/."
+    },
+    {
+      "name": "app:houdini",
+      "color": "ff7043",
+      "description": "Houdini."
+    },
+    {
+      "name": "app:maya",
+      "color": "26a69a",
+      "description": "Maya."
+    },
+    {
+      "name": "app:blender",
+      "color": "ffa726",
+      "description": "Blender."
+    },
+    {
+      "name": "app:resolve",
+      "color": "5c6bc0",
+      "description": "DaVinci Resolve."
+    },
+    {
+      "name": "app:prism",
+      "color": "78909c",
+      "description": "Prism Pipeline."
+    },
+    {
+      "name": "p0",
+      "color": "b60205",
+      "description": "Drop everything."
+    },
+    {
+      "name": "p1",
+      "color": "d93f0b",
+      "description": "High priority, next up."
+    },
+    {
+      "name": "p2",
+      "color": "fbca04",
+      "description": "Medium priority, normal queue."
+    },
+    {
+      "name": "p3",
+      "color": "c2e0c6",
+      "description": "Low priority, nice to have."
+    },
+    {
+      "name": "blocked",
+      "color": "5319e7",
+      "description": "Cannot proceed until a stated dependency clears."
+    }
+  ]
+}
