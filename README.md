@@ -20,7 +20,7 @@ folders, names and versions, and the template adds only the agent layer.
 | `.mcp.json` | Locked | The Houdini, Blender and reMarkable MCP servers, at pinned versions |
 | `.claude/rules/working.md` | Locked | How an agent works in a 3D app: version up, never overwrite, renders only after a yes |
 | `.claude/rules/writing.md`, `simplicity.md` | Locked | AllesSandro's copies, unchanged |
-| `.claude/rules/scripting.md` | Locked | Scripts and tools in the apps; loads only when a script is opened |
+| `.claude/rules/scripting.md` | Locked | Scripts and tools in the apps; loads with a script, and `working.md` points to it |
 | `.claude/rules/template-files.md` | Locked | Which files are locked, and how to update |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Seeded | The project's own agent file, and the two that import it |
 | `.gitignore` | Seeded | An allowlist: git tracks text only |

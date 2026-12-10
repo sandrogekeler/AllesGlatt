@@ -4,8 +4,9 @@
 
 <!-- Project-owned. Seeded once from sandrogekeler/AllesGlatt; rewrite freely.
 The one agent file: Codex reads it directly, CLAUDE.md and GEMINI.md import it.
-It loads into every session, so keep it short. Never list assets, scene versions or
-departments here: the folders{% if pipeline == 'prism' %} and pipeline.json{% endif %} hold them, and a list goes stale. -->
+It loads into every session, so keep it short. Never list assets, scene
+versions or departments here: the folders{% if pipeline == 'prism' %} and pipeline.json{% endif %} hold them, and a
+list goes stale. -->
 
 Rules shared with other projects are in `.claude/rules/`. An agent that does
 not load that directory itself reads `working.md`, `writing.md` and
