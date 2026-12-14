@@ -6,7 +6,7 @@ pin below, repeat that app's steps.
 
 ## uv
 
-The Blender and Houdini servers run through [uv](https://docs.astral.sh/uv/getting-started/installation/).
+The Blender, Houdini and ComfyUI servers run through [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 - Windows: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`
 - macOS: `curl -LsSf https://astral.sh/uv/install.sh | sh`
@@ -51,6 +51,26 @@ no releases, so the pin is a commit.
 
 To move the pin: read the diff, check out the newer commit, and change the
 commit here and in this heading.
+
+## ComfyUI: comfy-mcp 0.12.0
+
+The server is [comfy-mcp](https://github.com/Comfy-Org/comfy-mcp), Comfy Org's
+own. It drives a running ComfyUI through
+[comfy-cli](https://github.com/Comfy-Org/comfy-cli).
+
+1. Install [ComfyUI](https://docs.comfy.org/installation/desktop/windows) and
+   start it.
+2. Install comfy-cli and tell the server where it is:
+
+   ```powershell
+   uv tool install "comfy-cli>=1.14.0"
+   setx COMFY_BIN (Get-Command comfy).Source
+   comfy tracking disable
+   ```
+3. Keep models outside any project folder. ComfyUI Desktop sets the folder in
+   its settings; a portable install reads
+   [`extra_model_paths.yaml`](https://docs.comfy.org/development/core-concepts/models).
+4. Restart Claude Code.
 
 ## reMarkable: remarkable-mcp 2.1.0 in Podman
 

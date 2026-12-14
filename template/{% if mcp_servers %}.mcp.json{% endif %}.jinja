@@ -12,6 +12,12 @@
       "args": ["mcp-for-blender==2.5.0"],
       "env": { "DISABLE_TELEMETRY": "true", "BLENDER_MCP_SAFE_MODE": "1" }
     }
+{%- elif name == 'comfyui' %}
+    "comfyui": {
+      "command": "uvx",
+      "args": ["comfy-mcp==0.12.0"],
+      "env": { "COMFY_BIN": "${COMFY_BIN}", "DO_NOT_TRACK": "1" }
+    }
 {%- elif name == 'remarkable' %}
     "remarkable": {
       "command": "podman",
