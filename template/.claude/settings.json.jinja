@@ -1,5 +1,5 @@
 {#- Read deny also blocks Edit and Write: scenes are read and changed through their app. -#}
-{#- Nothing leaves the machine unasked: no remote, no gh, uploads and connectors prompt. -#}
+{#- Projects can be under NDA, so nothing is published and every upload asks. -#}
 {%- set deny = [
   "Read(/**/backup/**)", "Read(/**/__pycache__/**)",
   "Bash(git remote *)", "Bash(git push *)", "Bash(gh *)",
