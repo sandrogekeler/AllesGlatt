@@ -38,6 +38,8 @@ no releases, so the pin is a commit.
    git -C $dir checkout de4fd93acc207fc57c02b330d421461f5963a945
    New-Item -ItemType Directory -Force "$root\packages" | Out-Null
    @{ hpath = $root.Replace('\', '/') } | ConvertTo-Json | Set-Content "$root\packages\houdinimcp.json"
+   New-Item -ItemType Directory -Force "$root\toolbar" | Out-Null
+   irm https://raw.githubusercontent.com/sandrogekeler/AllesGlatt/main/shelves/houdini-mcp.shelf -OutFile "$root\toolbar\houdini-mcp.shelf"
    setx HOUDINI_PACKAGE_DIR "$root\packages"
    setx HOUDINI_MCP_DIR $dir
    ```
@@ -45,9 +47,12 @@ no releases, so the pin is a commit.
    If `HOUDINI_PACKAGE_DIR` is already set, copy `houdinimcp.json` into that
    folder instead of the first `setx`.
 2. Restart Houdini and Claude Code.
-3. In Houdini, start the plugin from the Python Shell:
-   `import houdinimcp; houdinimcp.start_server()`. The repo's
-   `shelf_tool_start_mcp.py` does the same from a shelf button.
+3. In Houdini, click the **+** at the right end of the shelf tabs and tick
+   **MCP**, once. The tab stays in every Houdini version that loads the package.
+
+Each Houdini session, click **Start MCP** on the MCP shelf before Claude uses
+Houdini. Without the shelf, the Python Shell does the same:
+`import houdinimcp; houdinimcp.start_server()`.
 
 To move the pin: read the diff, check out the newer commit, and change the
 commit here and in this heading.
