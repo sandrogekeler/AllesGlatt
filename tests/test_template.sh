@@ -33,12 +33,12 @@ check_project() { # dir
 }
 
 echo "== prism, every app, reMarkable"
-render prism -d 'apps=[houdini, maya, blender, resolve, comfyui]' -d remarkable_path=/Work/Projects/Skverna -d storage_path=E:/Projects/Skverna
+render prism -d 'apps=[houdini, maya, blender, resolve, comfyui]' -d remarkable_path=/Work/Projects/MyProject -d storage_path=E:/Projects/MyProject
 check_project "$WORK/out/prism"
 for s in houdini blender comfyui remarkable; do grep -q "\"$s\":" "$WORK/out/prism/.mcp.json" || fail "no $s server"; done
 for d in scenes cache render; do [ ! -e "$WORK/out/prism/$d" ] || fail "prism project has $d/"; done
 grep -q 'Prism finds files' "$WORK/out/prism/.claude/rules/working.md" || fail "prism rules missing"
-grep -q "E:/Projects/Skverna" "$WORK/out/prism/AGENTS.md" || fail "storage path missing"
+grep -q "E:/Projects/MyProject" "$WORK/out/prism/AGENTS.md" || fail "storage path missing"
 grep -q "Tester.s yes" "$WORK/out/prism/.claude/rules/working.md" || fail "owner name missing"
 for r in scripting comfyui; do
   head -1 "$WORK/out/prism/.claude/rules/$r.md" | grep -q "^---$" || fail "$r rule is not path-scoped"
