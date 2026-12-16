@@ -5,7 +5,8 @@ Needs [Copier](https://copier.readthedocs.io) 9.4 or later
 
 ## A new project
 
-1. Create the project folder. For a Prism project, create it in Prism first.
+1. Create the project folder, outside any folder OneDrive, Dropbox or Google
+   Drive syncs. For a Prism project, create it in Prism first.
 2. In the folder, run
    `copier copy https://github.com/sandrogekeler/AllesGlatt.git .` and answer
    the questions. Use the full URL: Copier records it for later updates.

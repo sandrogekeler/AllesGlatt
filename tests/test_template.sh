@@ -45,6 +45,9 @@ for r in scripting comfyui; do
 done
 grep -q 'rules/comfyui.md' "$WORK/out/prism/.claude/rules/working.md" || fail "no pointer to comfyui.md"
 grep -q '02_Designs' "$WORK/out/prism/.claude/rules/comfyui.md" || fail "comfyui rule lacks Prism folders"
+for r in 'Bash(git push *)' 'Bash(gh *)' 'mcp__claude_ai_*' DISABLE_FEEDBACK_COMMAND; do
+  grep -qF "\"$r\"" "$WORK/out/prism/.claude/settings.json" || fail "settings lack $r"
+done
 echo "ok  prism"
 
 echo "== plain folders, no MCP"
