@@ -17,8 +17,10 @@ is the source, the images are its output.
   one into the project.
 - Fetch outputs into a new version folder, never over one.
 {%- if pipeline == 'prism' %} Textures go in
-  `04_Resources/Textures/`, concepts and previs frames in `02_Designs/`,
-  upscales in the entity's `Renders/2dRender/`.
+  Prism's textures folder, upscales in its 2D renders folder (`textures` and
+  `2drenders` in `folder_structure` of `00_Pipeline/pipeline.json`; defaults
+  `04_Resources/Textures/` and the entity's `Renders/2dRender/`). Concepts and
+  previs frames go in `02_Designs/`.
 {%- else %} Textures go in
   `assets/`, concepts and previs frames in `ref/`, upscales beside the render
   they came from.
