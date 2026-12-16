@@ -106,14 +106,14 @@ storage_path:
   type: str
   qmark: "›"
   help: Where the full project or its backup lives (empty for none)
-  placeholder: E:/Projects/Skverna
+  placeholder: E:/Projects/MyProject
   default: ""
 
 remarkable_path:
   type: str
   qmark: "›"
   help: reMarkable folder with this project's notes (empty for none)
-  placeholder: /Work/Projects/Skverna
+  placeholder: /Work/Projects/MyProject
   default: ""
   validator: "{% if remarkable_path and not remarkable_path.startswith('/') %}Start with /{% endif %}"
 
