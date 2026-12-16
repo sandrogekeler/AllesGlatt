@@ -5,9 +5,16 @@
 {%- if 'blender' in apps %}{% set deny = deny + ["Read(/**/*.blend*)"] %}{% endif -%}
 {%- if 'resolve' in apps %}{% set deny = deny + ["Read(/**/*.drp)"] %}{% endif -%}
 {%- if pipeline == 'prism' %}{% set deny = deny + ["Edit(/**/*versioninfo.json)", "Edit(/00_Pipeline/pipeline.json)"] %}{% endif -%}
+{#- Projects can be under NDA, so nothing is published and every upload asks. -#}
+{%- set deny = deny + [
+  "Bash(git remote *)", "Bash(git push *)", "Bash(gh *)",
+  "PowerShell(git remote *)", "PowerShell(git push *)", "PowerShell(gh *)",
+] -%}
 {%- set ask = [
   "Bash(rm *)", "Bash(rmdir *)", "Bash(mv *)", "Bash(git clean *)",
   "PowerShell(Remove-Item *)", "PowerShell(Move-Item *)", "PowerShell(Rename-Item *)",
+  "Bash(curl *)", "Bash(wget *)", "PowerShell(Invoke-WebRequest *)", "PowerShell(Invoke-RestMethod *)",
+  "mcp__claude_ai_*",
 ] -%}
 {%- set allow = ["Bash(git status *)", "Bash(git diff *)", "Bash(git log *)"] -%}
 {%- if 'houdini' in mcp_servers -%}
@@ -30,6 +37,7 @@
 {%- endif -%}
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": { "DISABLE_FEEDBACK_COMMAND": "1", "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1" },
 {%- if mcp_servers %}
   "enabledMcpjsonServers": {{ mcp_servers | tojson }},
 {%- endif %}
