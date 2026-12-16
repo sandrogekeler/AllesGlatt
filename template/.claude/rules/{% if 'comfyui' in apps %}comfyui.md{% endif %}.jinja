@@ -1,0 +1,49 @@
+---
+paths:
+  - "scripts/comfyui/**"
+---
+
+# ComfyUI
+
+ComfyUI makes images from a workflow, a node graph saved as JSON. The workflow
+is the source, the images are its output.
+
+## Files
+
+- Workflows live in `scripts/comfyui/<name>.json` and are committed with git.
+  A workflow you build is written there, never handed over only in chat.
+- Models (checkpoints, LoRAs, upscalers) stay outside the project, in
+  ComfyUI's `models/` folder or one `extra_model_paths.yaml` adds. Never copy
+  one into the project.
+- Fetch outputs into a new version folder, never over one, as PNG: ComfyUI
+  embeds the workflow and seed in the file.
+{%- if pipeline == 'prism' %}
+- Textures go in Prism's textures folder, upscales in its 2D renders folder:
+  `textures` and `2drenders` in `folder_structure` of
+  `00_Pipeline/pipeline.json` (defaults `04_Resources/Textures/` and the
+  entity's `Renders/2dRender/`). Concepts and previs frames go in `02_Designs/`.
+{%- else %}
+- Textures go in `assets/`, concepts and previs frames in `ref/`, upscales
+  beside the render they came from.
+{%- endif %}
+
+## Before a run
+
+- A model or LoRA is a downloaded asset: it needs its `notes/ASSETS.md` row.
+  Many are non-commercial, such as FLUX.1 [dev]: for paid work, ask.
+- A generation needs {{ owner }}'s yes, given after seeing the workflow, model,
+  seed, resolution, batch size and output folder.
+- Seeds are fixed, never randomised, so a run repeats. The `notes/LOG.md` line
+  names the workflow, model and seed.
+- A custom node is Python that runs with {{ owner }}'s rights. Install one only
+  with a yes, after naming its repo, and list it in `AGENTS.md`.
+- ComfyUI listens on this machine only. Never start it with `--listen`.
+
+## Textures
+
+- Before calling a texture seamless, look at it tiled 2 by 2.
+- Normal maps are OpenGL (green up). Flip the green channel of a DirectX map.
+- Base colour is sRGB. Normal, roughness, metallic and height maps are data:
+  Raw in OCIO.
+- A generated image used in the project gets a row in `notes/ASSETS.md`: the
+  model and the workflow are its source.

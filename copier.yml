@@ -69,6 +69,7 @@ apps:
     Maya: maya
     Blender: blender
     DaVinci Resolve: resolve
+    ComfyUI: comfyui
   default: "[houdini, maya, blender, resolve]"
 
 houdini_licence:
@@ -122,4 +123,4 @@ mcp_servers:
   type: yaml
   when: false
   default: >-
-    [{{ ((['houdini'] if 'houdini' in apps else []) + (['blender'] if 'blender' in apps else []) + (['remarkable'] if remarkable_path else [])) | join(', ') }}]
+    [{{ ((['houdini'] if 'houdini' in apps else []) + (['blender'] if 'blender' in apps else []) + (['comfyui'] if 'comfyui' in apps else []) + (['remarkable'] if remarkable_path else [])) | join(', ') }}]

@@ -33,14 +33,18 @@ check_project() { # dir
 }
 
 echo "== prism, every app, reMarkable"
-render prism -d remarkable_path=/Work/Projects/Skverna -d storage_path=E:/Projects/Skverna
+render prism -d 'apps=[houdini, maya, blender, resolve, comfyui]' -d remarkable_path=/Work/Projects/Skverna -d storage_path=E:/Projects/Skverna
 check_project "$WORK/out/prism"
-for s in houdini blender remarkable; do grep -q "\"$s\":" "$WORK/out/prism/.mcp.json" || fail "no $s server"; done
+for s in houdini blender comfyui remarkable; do grep -q "\"$s\":" "$WORK/out/prism/.mcp.json" || fail "no $s server"; done
 for d in scenes cache render; do [ ! -e "$WORK/out/prism/$d" ] || fail "prism project has $d/"; done
 grep -q 'Prism finds files' "$WORK/out/prism/.claude/rules/working.md" || fail "prism rules missing"
 grep -q "E:/Projects/Skverna" "$WORK/out/prism/AGENTS.md" || fail "storage path missing"
 grep -q "Tester.s yes" "$WORK/out/prism/.claude/rules/working.md" || fail "owner name missing"
-head -1 "$WORK/out/prism/.claude/rules/scripting.md" | grep -q "^---$" || fail "scripting rule is not path-scoped"
+for r in scripting comfyui; do
+  head -1 "$WORK/out/prism/.claude/rules/$r.md" | grep -q "^---$" || fail "$r rule is not path-scoped"
+done
+grep -q 'rules/comfyui.md' "$WORK/out/prism/.claude/rules/working.md" || fail "no pointer to comfyui.md"
+grep -q '02_Designs' "$WORK/out/prism/.claude/rules/comfyui.md" || fail "comfyui rule lacks Prism folders"
 echo "ok  prism"
 
 echo "== plain folders, no MCP"
@@ -55,7 +59,9 @@ echo "ok  plain"
 echo "== houdini alone"
 render houdini -d 'apps=[houdini]' -d remarkable_path= -d houdini_licence=commercial
 check_project "$WORK/out/houdini"
-if grep -q 'blender\|remarkable' "$WORK/out/houdini/.mcp.json"; then fail "houdini project has other servers"; fi
+if grep -q 'blender\|comfyui\|remarkable' "$WORK/out/houdini/.mcp.json"; then fail "houdini project has other servers"; fi
+[ ! -e "$WORK/out/houdini/.claude/rules/comfyui.md" ] || fail "houdini project has the comfyui rule"
+if grep -q 'ComfyUI' "$WORK/out/houdini/.claude/rules/working.md"; then fail "houdini rules name ComfyUI"; fi
 grep -q "Houdini FX or Core" "$WORK/out/houdini/AGENTS.md" || fail "licence not rendered"
 echo "ok  houdini"
 
@@ -77,6 +83,8 @@ echo "ok  gitignore"
 echo "== pins agree with the setup docs"
 pin=$(grep -o 'mcp-for-blender==[0-9.]*' "$WORK/out/prism/.mcp.json")
 grep -q "$pin" "$ROOT/docs/machine-setup.md" || fail "docs do not install $pin"
+pin=$(grep -o 'comfy-mcp==[0-9.]*' "$WORK/out/prism/.mcp.json")
+grep -q "comfy-mcp ${pin##*==}" "$ROOT/docs/machine-setup.md" || fail "docs do not name $pin"
 image=$(grep -o 'localhost/remarkable-mcp:[0-9.]*' "$WORK/out/prism/.mcp.json")
 grep -q "ARG REMARKABLE_MCP_VERSION=${image##*:}$" "$ROOT/containers/remarkable-mcp/Containerfile" || fail "Containerfile does not build $image"
 echo "ok  pins"

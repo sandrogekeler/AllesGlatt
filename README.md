@@ -2,8 +2,8 @@
 
 The base Sandro's local 3D and VFX project folders are set up from and kept in
 step with. It gives each project the agent layer: what agents may do in
-Houdini, Maya, Blender and DaVinci Resolve, which MCP servers they reach, and
-git for the project's text files. It is a [Copier](https://copier.readthedocs.io)
+Houdini, Maya, Blender, DaVinci Resolve and ComfyUI, which MCP servers they
+reach, and git for the project's text files. It is a [Copier](https://copier.readthedocs.io)
 template. It is the 3D sibling of
 [AllesSandro](https://github.com/sandrogekeler/AllesSandro), which sets up code
 repos.
@@ -17,10 +17,11 @@ folders, names and versions, and the template adds only the agent layer.
 | File | Tier | What it does |
 |---|---|---|
 | `.claude/settings.json` | Locked | Asks before deletes, moves, code run inside an app, renders and cooks. Blocks reading scene files as text and the paid tools. |
-| `.mcp.json` | Locked | The Houdini, Blender and reMarkable MCP servers, at pinned versions |
+| `.mcp.json` | Locked | The Houdini, Blender, ComfyUI and reMarkable MCP servers, at pinned versions |
 | `.claude/rules/working.md` | Locked | How an agent works in a 3D app: version up, never overwrite, renders only after a yes |
 | `.claude/rules/writing.md`, `simplicity.md` | Locked | AllesSandro's copies, unchanged |
 | `.claude/rules/scripting.md` | Locked | Scripts and tools in the apps; loads with a script, and `working.md` points to it |
+| `.claude/rules/comfyui.md` | Locked | With ComfyUI: where workflows, models and outputs go, seeds, model licences, texture maps |
 | `.claude/rules/template-files.md` | Locked | Which files are locked, and how to update |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Seeded | The project's own agent file, and the two that import it |
 | `.gitignore` | Seeded | An allowlist: git tracks text only |

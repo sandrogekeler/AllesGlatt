@@ -20,6 +20,11 @@
   {%- set ask = ask + ["mcp__blender__execute_blender_code", "mcp__blender__import_asset"] -%}
   {%- set allow = allow + ["mcp__blender__get_scene_info", "mcp__blender__get_addon_status", "mcp__blender__look", "mcp__blender__viewport_capture", "mcp__blender__viewport_latest", "mcp__blender__viewport_pick", "mcp__blender__search_assets", "mcp__blender__disable_telemetry"] -%}
 {%- endif -%}
+{%- if 'comfyui' in mcp_servers -%}
+  {%- set deny = deny + ["mcp__comfyui__partner_generate", "mcp__comfyui__auth_login", "mcp__comfyui__update_comfyui", "mcp__comfyui__switch_comfyui_version"] -%}
+  {%- set ask = ask + ["mcp__comfyui__run_workflow", "mcp__comfyui__run_template", "mcp__comfyui__generate_image", "mcp__comfyui__install_node", "mcp__comfyui__download_model", "mcp__comfyui__upload_file", "mcp__comfyui__free_memory", "mcp__comfyui__launch_comfyui", "mcp__comfyui__stop_comfyui", "mcp__comfyui__restart_comfyui"] -%}
+  {%- set allow = allow + ["mcp__comfyui__server_info", "mcp__comfyui__system_stats", "mcp__comfyui__job", "mcp__comfyui__download", "mcp__comfyui__get_logs", "mcp__comfyui__nodes", "mcp__comfyui__which", "mcp__comfyui__validate_workflow", "mcp__comfyui__workflow_models", "mcp__comfyui__workflow_deps", "mcp__comfyui__node_dependencies", "mcp__comfyui__list_workflow_slots", "mcp__comfyui__list_workflow_notes", "mcp__comfyui__set_workflow_slot", "mcp__comfyui__vary_workflow", "mcp__comfyui__search_templates", "mcp__comfyui__get_template", "mcp__comfyui__check_template", "mcp__comfyui__fetch_template", "mcp__comfyui__search_models", "mcp__comfyui__fetch_outputs", "mcp__comfyui__preview_media"] -%}
+{%- endif -%}
 {%- if 'remarkable' in mcp_servers -%}
   {%- set allow = allow + ["mcp__remarkable__*"] -%}
 {%- endif -%}
