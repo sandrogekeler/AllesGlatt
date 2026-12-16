@@ -15,22 +15,22 @@ is the source, the images are its output.
 - Models (checkpoints, LoRAs, upscalers) stay outside the project, in
   ComfyUI's `models/` folder or one `extra_model_paths.yaml` adds. Never copy
   one into the project.
-- Fetch outputs into a new version folder, never over one.
-{%- if pipeline == 'prism' %} Textures go in
-  Prism's textures folder, upscales in its 2D renders folder (`textures` and
-  `2drenders` in `folder_structure` of `00_Pipeline/pipeline.json`; defaults
-  `04_Resources/Textures/` and the entity's `Renders/2dRender/`). Concepts and
-  previs frames go in `02_Designs/`.
-{%- else %} Textures go in
-  `assets/`, concepts and previs frames in `ref/`, upscales beside the render
-  they came from.
+- Fetch outputs into a new version folder, never over one, as PNG: ComfyUI
+  embeds the workflow and seed in the file.
+{%- if pipeline == 'prism' %}
+- Textures go in Prism's textures folder, upscales in its 2D renders folder:
+  `textures` and `2drenders` in `folder_structure` of
+  `00_Pipeline/pipeline.json` (defaults `04_Resources/Textures/` and the
+  entity's `Renders/2dRender/`). Concepts and previs frames go in `02_Designs/`.
+{%- else %}
+- Textures go in `assets/`, concepts and previs frames in `ref/`, upscales
+  beside the render they came from.
 {%- endif %}
-- Keep outputs PNG: ComfyUI embeds the workflow and seed in the file.
 
 ## Before a run
 
-- A model or LoRA gets a row in `notes/ASSETS.md` (source, licence) before its
-  first use. Many are non-commercial, such as FLUX.1 [dev]: for paid work, ask.
+- A model or LoRA is a downloaded asset: it needs its `notes/ASSETS.md` row.
+  Many are non-commercial, such as FLUX.1 [dev]: for paid work, ask.
 - A generation needs {{ owner }}'s yes, given after seeing the workflow, model,
   seed, resolution, batch size and output folder.
 - Seeds are fixed, never randomised, so a run repeats. The `notes/LOG.md` line

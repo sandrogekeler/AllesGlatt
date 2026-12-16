@@ -2,8 +2,8 @@
 
 The base Sandro's local 3D and VFX project folders are set up from and kept in
 step with. It gives each project the agent layer: what agents may do in
-Houdini, Maya, Blender, DaVinci Resolve and ComfyUI, which MCP servers they reach, and
-git for the project's text files. It is a [Copier](https://copier.readthedocs.io)
+Houdini, Maya, Blender, DaVinci Resolve and ComfyUI, which MCP servers they
+reach, and git for the project's text files. It is a [Copier](https://copier.readthedocs.io)
 template. It is the 3D sibling of
 [AllesSandro](https://github.com/sandrogekeler/AllesSandro), which sets up code
 repos.
