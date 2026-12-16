@@ -44,6 +44,7 @@ for r in scripting comfyui; do
   head -1 "$WORK/out/prism/.claude/rules/$r.md" | grep -q "^---$" || fail "$r rule is not path-scoped"
 done
 grep -q 'rules/comfyui.md' "$WORK/out/prism/.claude/rules/working.md" || fail "no pointer to comfyui.md"
+grep -q '02_Designs' "$WORK/out/prism/.claude/rules/comfyui.md" || fail "comfyui rule lacks Prism folders"
 echo "ok  prism"
 
 echo "== plain folders, no MCP"

@@ -15,10 +15,15 @@ is the source, the images are its output.
 - Models (checkpoints, LoRAs, upscalers) stay outside the project, in
   ComfyUI's `models/` folder or one `extra_model_paths.yaml` adds. Never copy
   one into the project.
-- Fetch outputs into a new version folder, never over one: textures with the
-  project's textures, concepts with its references, upscales beside the
-  render they came from. Keep them PNG: ComfyUI embeds the workflow and seed
-  in the file.
+- Fetch outputs into a new version folder, never over one.
+{%- if pipeline == 'prism' %} Textures go in
+  `04_Resources/Textures/`, concepts and previs frames in `02_Designs/`,
+  upscales in the entity's `Renders/2dRender/`.
+{%- else %} Textures go in
+  `assets/`, concepts and previs frames in `ref/`, upscales beside the render
+  they came from.
+{%- endif %}
+- Keep outputs PNG: ComfyUI embeds the workflow and seed in the file.
 
 ## Before a run
 
