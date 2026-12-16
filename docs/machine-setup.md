@@ -97,10 +97,12 @@ The token goes into the secret and never into a file.
 
 ## Optional: fewer backup files
 
-Houdini keeps every numbered backup it makes on save, in `backup/` next to the
-scene. To keep only the newest 5, run `setx HOUDINI_MAX_BACKUP_FILES 5` and
-restart Houdini ([docs](https://www.sidefx.com/docs/houdini/ref/env.html)).
+Houdini saves a copy of the old scene into `backup/`, next to the scene, every
+time you save. It never deletes these copies. To keep only the newest 5, run
+`setx HOUDINI_MAX_BACKUP_FILES 5` and restart Houdini
+([docs](https://www.sidefx.com/docs/houdini/ref/env.html)).
 
-Maya keeps every incremental save once you turn that on. Set a limit in
-File > Save Scene ❐ > Limit incremental saves, and for autosaves in
-Preferences > Files/Projects > Limit autosaves.
+Maya's incremental saves and autosaves are off by default and have no limit
+once turned on. For incremental saves, open the options box next to
+File > Save Scene and tick Limit incremental saves. For autosaves, tick Limit
+autosaves in Windows > Settings/Preferences > Preferences > Files/Projects.
