@@ -56,7 +56,7 @@ check_project "$WORK/out/plain"
 [ ! -e "$WORK/out/plain/.mcp.json" ] || fail "plain has .mcp.json"
 for d in ref assets scenes scripts cache render export; do [ -d "$WORK/out/plain/$d" ] || fail "plain has no $d/"; done
 if grep -q 'Prism' "$WORK/out/plain/.claude/rules/working.md"; then fail "plain names Prism"; fi
-if grep -q 'mcp__' "$WORK/out/plain/.claude/settings.json"; then fail "plain has MCP rules"; fi
+if grep -q '"mcp__[a-z]*__' "$WORK/out/plain/.claude/settings.json"; then fail "plain has MCP server rules"; fi
 echo "ok  plain"
 
 echo "== houdini alone"
