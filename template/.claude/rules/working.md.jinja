@@ -55,6 +55,9 @@ checks, so these rules hold where `.claude/settings.json` cannot.
   Code run twice gives the same scene: check before creating.
 - Never read a scene file as text: inspect it through its app. Never
   `grep -r` over scene or cache folders; exclude scene formats from a search.
+- Look at a PureRef board (`.pur`) through a picture of it:
+  `PureRef.exe -c "load;<board>.pur" -c "exportScene;<temp folder>/pureref.png;2000" -c "exit"`,
+  then read that one PNG, overwritten each time. Never run PureRef's `save`.
 - Files from outside (downloaded scenes, HDAs, add-ons, scripts) can run code.
   Never open one with auto-run on, or run its scripts, without asking.
 - Before using a downloaded asset, add it to `notes/ASSETS.md`: its source and
