@@ -104,6 +104,3 @@ restart Houdini ([docs](https://www.sidefx.com/docs/houdini/ref/env.html)).
 Maya keeps every incremental save once you turn that on. Set a limit in
 File > Save Scene ❐ > Limit incremental saves, and for autosaves in
 Preferences > Files/Projects > Limit autosaves.
-
-Blender keeps one `.blend1` by default and DaVinci Resolve clears out its own
-old backups.
