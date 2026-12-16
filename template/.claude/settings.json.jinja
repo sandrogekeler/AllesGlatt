@@ -1,15 +1,15 @@
 {#- Read deny also blocks Edit and Write: scenes are read and changed through their app. -#}
-{#- Projects can be under NDA, so nothing is published and every upload asks. -#}
-{%- set deny = [
-  "Read(/**/backup/**)", "Read(/**/__pycache__/**)",
-  "Bash(git remote *)", "Bash(git push *)", "Bash(gh *)",
-  "PowerShell(git remote *)", "PowerShell(git push *)", "PowerShell(gh *)",
-] -%}
+{%- set deny = ["Read(/**/backup/**)", "Read(/**/__pycache__/**)"] -%}
 {%- if 'houdini' in apps %}{% set deny = deny + ["Read(/**/*.hip*)"] %}{% endif -%}
 {%- if 'maya' in apps %}{% set deny = deny + ["Read(/**/*.ma)", "Read(/**/*.mb)", "Read(/**/.mayaSwatches/**)"] %}{% endif -%}
 {%- if 'blender' in apps %}{% set deny = deny + ["Read(/**/*.blend*)"] %}{% endif -%}
 {%- if 'resolve' in apps %}{% set deny = deny + ["Read(/**/*.drp)"] %}{% endif -%}
 {%- if pipeline == 'prism' %}{% set deny = deny + ["Edit(/**/*versioninfo.json)", "Edit(/00_Pipeline/pipeline.json)"] %}{% endif -%}
+{#- Projects can be under NDA, so nothing is published and every upload asks. -#}
+{%- set deny = deny + [
+  "Bash(git remote *)", "Bash(git push *)", "Bash(gh *)",
+  "PowerShell(git remote *)", "PowerShell(git push *)", "PowerShell(gh *)",
+] -%}
 {%- set ask = [
   "Bash(rm *)", "Bash(rmdir *)", "Bash(mv *)", "Bash(git clean *)",
   "PowerShell(Remove-Item *)", "PowerShell(Move-Item *)", "PowerShell(Rename-Item *)",

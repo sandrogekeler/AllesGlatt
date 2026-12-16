@@ -16,7 +16,7 @@ folders, names and versions, and the template adds only the agent layer.
 
 | File | Tier | What it does |
 |---|---|---|
-| `.claude/settings.json` | Locked | Asks before deletes, moves, code run inside an app, renders and cooks. Blocks reading scene files as text, the paid tools, git remotes and `gh`. Asks before uploads and connector calls. |
+| `.claude/settings.json` | Locked | Asks before deletes, moves, uploads, connector calls, code run inside an app, renders and cooks. Blocks reading scene files as text, the paid tools, git remotes and `gh`. |
 | `.mcp.json` | Locked | The Houdini, Blender, ComfyUI and reMarkable MCP servers, at pinned versions |
 | `.claude/rules/working.md` | Locked | How an agent works in a 3D app: version up, never overwrite, renders only after a yes |
 | `.claude/rules/writing.md`, `simplicity.md` | Locked | AllesSandro's copies, unchanged |
