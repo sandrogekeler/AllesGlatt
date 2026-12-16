@@ -94,3 +94,16 @@ read-only, in a container so its token stays in a Podman secret.
    ```
 
 The token goes into the secret and never into a file.
+
+## Optional: fewer backup files
+
+Houdini keeps every numbered backup it makes on save, in `backup/` next to the
+scene. To keep only the newest 5, run `setx HOUDINI_MAX_BACKUP_FILES 5` and
+restart Houdini ([docs](https://www.sidefx.com/docs/houdini/ref/env.html)).
+
+Maya keeps every incremental save once you turn that on. Set a limit in
+File > Save Scene ❐ > Limit incremental saves, and for autosaves in
+Preferences > Files/Projects > Limit autosaves.
+
+Blender keeps one `.blend1` by default and DaVinci Resolve clears out its own
+old backups.
