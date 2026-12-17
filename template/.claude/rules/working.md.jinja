@@ -57,6 +57,8 @@ checks, so these rules hold where `.claude/settings.json` cannot.
   node only where it is clearer than built-in nodes, and stays in one place.
 {%- if 'houdini' in apps %}
   Houdini: name each node for what it does (`scatter_rocks`, not `scatter1`).
+  A value someone would tune (an angle, a count, a scale) is a parameter on
+  the node, read with `chf("angle")`, never a number typed into the code.
 {%- endif %}
 - Never read a scene file as text: inspect it through its app. Never
   `grep -r` over scene or cache folders; exclude scene formats from a search.
