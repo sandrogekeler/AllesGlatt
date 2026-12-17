@@ -52,7 +52,8 @@ fixed folder for Houdini to load; `uvx` with the same version starts the server.
    If `HOUDINI_PACKAGE_DIR` already names another folder, write the package
    there instead and skip the `setx`.
 3. For Claude Desktop too: `& $fx install --client claude-desktop --client-only`.
-4. Restart Houdini, Claude Code and Claude Desktop.
+4. Restart Houdini, Claude Code and Claude Desktop. Quit Prism too, tray icon
+   included: a Houdini it starts gets its environment from before the `setx`.
 
 Houdini starts the plugin itself and shows an **MCP** menu; **MCP > Start
 Server** starts it again after a stop.
