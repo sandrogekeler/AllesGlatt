@@ -57,6 +57,17 @@ checks, so these rules hold where `.claude/settings.json` cannot.
   build what was asked with as few nodes as do it clearly. Code goes in a node
   only where it is clearer than built-in nodes, and stays in one place.
 - Name each node for what it does (`scatter_rocks`, not `scatter1`).
+- Where the app has boxes, nodes that do one job together sit in one box
+  labelled with that job (`rocks`, `ocean_foam`).
+{%- if 'houdini' in apps %}
+  Houdini: a network box.
+{%- endif %}
+{%- if 'blender' in apps %}
+  Blender: a frame.
+{%- endif %}
+{%- if 'comfyui' in apps %}
+  ComfyUI: a group.
+{%- endif %}
 - A value someone would tune (an angle, a count, a strength) is set in one
   visible place, never typed into code or repeated on several nodes.
 {%- if 'houdini' in apps %}
