@@ -53,6 +53,13 @@ checks, so these rules hold where `.claude/settings.json` cannot.
   Paths a scene references change inside the app, never on disk.
 - Run code in small steps: one change, check the result, then the next.
   Code run twice gives the same scene: check before creating.
+- Build the smallest thing that does what was asked: no extra nodes, controls
+  or options. Code, where it is needed, is the plainest way to do the job and
+  sits in one place, never spread across many nodes.
+{%- if 'houdini' in apps %}
+- Houdini: name each node for what it does (`scatter_rocks`, not `scatter1`).
+  Use a wrangle or Python node only where it is clearer than built-in nodes.
+{%- endif %}
 - Never read a scene file as text: inspect it through its app. Never
   `grep -r` over scene or cache folders; exclude scene formats from a search.
 - Look at a PureRef board (`.pur`) through a picture of it:
