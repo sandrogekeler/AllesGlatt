@@ -16,7 +16,7 @@ checks, so these rules hold where `.claude/settings.json` cannot.
   without asking.
 {%- if 'houdini' in apps or 'blender' in apps %}
 - When an app's MCP server does not answer, ask {{ owner }} to start it:
-{%- if 'houdini' in apps %} in Houdini, Start MCP on the MCP shelf{% endif %}
+{%- if 'houdini' in apps %} in Houdini, MCP > Start Server{% endif %}
 {%- if 'houdini' in apps and 'blender' in apps %};{% endif %}
 {%- if 'blender' in apps %} in Blender, Connect in the MCP for Blender panel{% endif %}.
 {%- endif %}
@@ -97,10 +97,6 @@ checks, so these rules hold where `.claude/settings.json` cannot.
 - Stay inside the machine's RAM and VRAM, listed in `AGENTS.md`: on a small
   machine, preview at half resolution and low samples. One heavy job at a
   time. Check free disk space before a cache or render.
-{%- if 'houdini' in apps %}
-- Houdini viewport checks pass `render_engine="opengl"` and a `render_path`
-  inside the project, never the default `C:/temp/`.
-{%- endif %}
 {%- if 'resolve' in apps %}
 - DaVinci Resolve keeps its projects in its own database. Before changing one,
   export it as a `.drp` into `notes/` (Project Manager, Export Project).

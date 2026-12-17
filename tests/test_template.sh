@@ -86,6 +86,8 @@ echo "ok  gitignore"
 echo "== pins agree with the setup docs"
 pin=$(grep -o 'mcp-for-blender==[0-9.]*' "$WORK/out/prism/.mcp.json")
 grep -q "$pin" "$ROOT/docs/machine-setup.md" || fail "docs do not install $pin"
+pin=$(grep -o 'fxhoudinimcp==[0-9.]*' "$WORK/out/prism/.mcp.json")
+grep -q "$pin" "$ROOT/docs/machine-setup.md" || fail "docs do not install $pin"
 pin=$(grep -o 'comfy-mcp==[0-9.]*' "$WORK/out/prism/.mcp.json")
 grep -q "comfy-mcp ${pin##*==}" "$ROOT/docs/machine-setup.md" || fail "docs do not name $pin"
 image=$(grep -o 'localhost/remarkable-mcp:[0-9.]*' "$WORK/out/prism/.mcp.json")
