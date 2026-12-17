@@ -25,8 +25,8 @@ formerly `blender-mcp`. Its add-on must match the server's version.
 ## Houdini: fxhoudinimcp 2.32.1
 
 The server is [fxhoudinimcp](https://github.com/healkeiser/fxhoudinimcp). Its
-Houdini plugin ships inside the same package. `uv tool install` puts both in one
-fixed folder, and `uvx` with the same version runs from there.
+Houdini plugin ships inside the same package. `uv tool install` puts it in a
+fixed folder for Houdini to load; `uvx` with the same version starts the server.
 
 1. If `$HOME\houdini-mcp\scripts` exists, remove the server this template used
    before (capoomgit/houdini-mcp) and its shelf:
@@ -44,20 +44,22 @@ fixed folder, and `uvx` with the same version runs from there.
    uv tool install fxhoudinimcp==2.32.1
    $packages = "$HOME\houdini-mcp\packages"
    New-Item -ItemType Directory -Force $packages | Out-Null
-   uvx fxhoudinimcp==2.32.1 houdini-package --write $packages
+   $fx = "$(uv tool dir --bin)\fxhoudinimcp.exe"
+   & $fx houdini-package --write $packages
    setx HOUDINI_PACKAGE_DIR $packages
    ```
 
    If `HOUDINI_PACKAGE_DIR` already names another folder, write the package
    there instead and skip the `setx`.
-3. Restart Houdini and Claude Code.
+3. For Claude Desktop too: `& $fx install --client claude-desktop --client-only`.
+4. Restart Houdini, Claude Code and Claude Desktop.
 
 Houdini starts the plugin itself and shows an **MCP** menu; **MCP > Start
 Server** starts it again after a stop.
 
 To move the pin: read the changelog, check every new tool against the `ask`
 list in `template/.claude/settings.json.jinja`, change the version here, in
-this heading and in `.mcp.json`, and rerun step 2 on each machine.
+this heading and in `.mcp.json`, and rerun steps 2 and 3 on each machine.
 
 ## ComfyUI: comfy-mcp 0.12.0
 
