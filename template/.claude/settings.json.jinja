@@ -18,9 +18,12 @@
 ] -%}
 {%- set allow = ["Bash(git status *)", "Bash(git diff *)", "Bash(git log *)"] -%}
 {%- if 'houdini' in mcp_servers -%}
-  {%- set deny = deny + ["mcp__houdini__opus_*"] -%}
-  {%- set ask = ask + ["mcp__houdini__execute_houdini_code", "mcp__houdini__delete_node", "mcp__houdini__cook_node", "mcp__houdini__render_single_view", "mcp__houdini__render_quad_views", "mcp__houdini__render_specific_camera"] -%}
-  {%- set allow = allow + ["mcp__houdini__get_scene_info", "mcp__houdini__find_error_nodes", "mcp__houdini__get_geometry_info", "mcp__houdini__get_geometry_data", "mcp__houdini__get_parameter_schema", "mcp__houdini__create_node", "mcp__houdini__connect_nodes", "mcp__houdini__disconnect_node_input", "mcp__houdini__set_parameters", "mcp__houdini__set_node_flags", "mcp__houdini__layout_network", "mcp__houdini__create_wrangle", "mcp__houdini__set_wrangle_code"] -%}
+  {#- 216 tools: allow all, ask for every one that runs code, cooks, renders,
+  writes files or switches sessions. Moving the pin means checking new tools
+  against this list. -#}
+  {%- set deny = deny + ["mcp__houdini__reload_plugin"] -%}
+  {%- set ask = ask + ["mcp__houdini__execute_python", "mcp__houdini__execute_hscript", "mcp__houdini__evaluate_expression", "mcp__houdini__run_shelf_tool", "mcp__houdini__delete_node", "mcp__houdini__press_button", "mcp__houdini__new_scene", "mcp__houdini__load_scene", "mcp__houdini__save_scene", "mcp__houdini__import_file", "mcp__houdini__export_file", "mcp__houdini__connect_houdini", "mcp__houdini__start_houdini", "mcp__houdini__start_render", "mcp__houdini__render_sheet", "mcp__houdini__write_cache", "mcp__houdini__clear_cache", "mcp__houdini__cook_frame_range", "mcp__houdini__find_expensive_nodes", "mcp__houdini__step_simulation", "mcp__houdini__reset_simulation", "mcp__houdini__cook_top_node", "mcp__houdini__cancel_top_cook", "mcp__houdini__pause_top_cook", "mcp__houdini__dirty_work_items", "mcp__houdini__generate_static_items", "mcp__houdini__install_hda", "mcp__houdini__uninstall_hda", "mcp__houdini__reload_hda", "mcp__houdini__create_hda", "mcp__houdini__update_hda", "mcp__houdini__set_hda_section_content", "mcp__houdini__set_hda_interface", "mcp__houdini__edit_hda_interface"] -%}
+  {%- set allow = allow + ["mcp__houdini__*"] -%}
 {%- endif -%}
 {%- if 'blender' in mcp_servers -%}
   {%- set deny = deny + ["mcp__blender__generate_*", "mcp__blender__record_trajectory_feedback"] -%}

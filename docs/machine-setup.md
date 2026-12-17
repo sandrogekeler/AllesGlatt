@@ -22,40 +22,42 @@ formerly `blender-mcp`. Its add-on must match the server's version.
 4. Point Claude Desktop at the same command, `uvx mcp-for-blender==2.5.0`, so
    both clients match the add-on.
 
-## Houdini: capoomgit/houdini-mcp at de4fd93
+## Houdini: fxhoudinimcp 2.32.1
 
-The server is [houdini-mcp](https://github.com/capoomgit/houdini-mcp). It has
-no releases, so the pin is a commit.
+The server is [fxhoudinimcp](https://github.com/healkeiser/fxhoudinimcp). Its
+Houdini plugin ships inside the same package. `uv tool install` puts both in one
+fixed folder, and `uvx` with the same version runs from there.
 
-1. Clone it once, outside any Houdini version's folder, and add a
-   [package](https://www.sidefx.com/docs/houdini/ref/plugins.html) that puts
-   it on the path of every Houdini version. In PowerShell:
+1. If `$HOME\houdini-mcp\scripts` exists, remove the server this template used
+   before (capoomgit/houdini-mcp) and its shelf:
 
    ```powershell
-   $root = "$HOME\houdini-mcp"
-   $dir = "$root\scripts\python\houdinimcp"
-   git clone https://github.com/capoomgit/houdini-mcp $dir
-   git -C $dir checkout de4fd93acc207fc57c02b330d421461f5963a945
-   New-Item -ItemType Directory -Force "$root\packages" | Out-Null
-   @{ hpath = $root.Replace('\', '/') } | ConvertTo-Json | Set-Content "$root\packages\houdinimcp.json"
-   New-Item -ItemType Directory -Force "$root\toolbar" | Out-Null
-   irm https://raw.githubusercontent.com/sandrogekeler/AllesGlatt/main/shelves/houdini-mcp.shelf -OutFile "$root\toolbar\houdini-mcp.shelf"
-   setx HOUDINI_PACKAGE_DIR "$root\packages"
-   setx HOUDINI_MCP_DIR $dir
+   Remove-Item -Recurse "$HOME\houdini-mcp\scripts", "$HOME\houdini-mcp\toolbar", "$HOME\houdini-mcp\packages\houdinimcp.json"
+   [Environment]::SetEnvironmentVariable("HOUDINI_MCP_DIR", $null, "User")
    ```
 
-   If `HOUDINI_PACKAGE_DIR` is already set, copy `houdinimcp.json` into that
-   folder instead of the first `setx`.
-2. Restart Houdini and Claude Code.
-3. In Houdini, click the **+** at the right end of the shelf tabs and tick
-   **MCP**, once. The tab stays in every Houdini version that loads the package.
+2. Install it once, outside any Houdini version's folder, and add a
+   [package](https://www.sidefx.com/docs/houdini/ref/plugins.html) that loads
+   it in every Houdini version. In PowerShell:
 
-Each Houdini session, click **Start MCP** on the MCP shelf before Claude uses
-Houdini. Without the shelf, the Python Shell does the same:
-`import houdinimcp; houdinimcp.start_server()`.
+   ```powershell
+   uv tool install fxhoudinimcp==2.32.1
+   $packages = "$HOME\houdini-mcp\packages"
+   New-Item -ItemType Directory -Force $packages | Out-Null
+   uvx fxhoudinimcp==2.32.1 houdini-package --write $packages
+   setx HOUDINI_PACKAGE_DIR $packages
+   ```
 
-To move the pin: read the diff, check out the newer commit, and change the
-commit here and in this heading.
+   If `HOUDINI_PACKAGE_DIR` already names another folder, write the package
+   there instead and skip the `setx`.
+3. Restart Houdini and Claude Code.
+
+Houdini starts the plugin itself and shows an **MCP** menu; **MCP > Start
+Server** starts it again after a stop.
+
+To move the pin: read the changelog, check every new tool against the `ask`
+list in `template/.claude/settings.json.jinja`, change the version here, in
+this heading and in `.mcp.json`, and rerun step 2 on each machine.
 
 ## ComfyUI: comfy-mcp 0.12.0
 

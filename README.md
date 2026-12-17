@@ -50,6 +50,5 @@ project stores its answers in `.copier-answers.yml`.
 copier.yml       questions, seeded list
 template/        what a project receives
 containers/      the reMarkable MCP server's image
-shelves/         the Houdini MCP shelf, installed by docs/machine-setup.md
 tests/           render and update tests (run in CI)
 ```
