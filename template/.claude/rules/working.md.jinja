@@ -53,12 +53,21 @@ checks, so these rules hold where `.claude/settings.json` cannot.
   Paths a scene references change inside the app, never on disk.
 - Run code in small steps: one change, check the result, then the next.
   Code run twice gives the same scene: check before creating.
-- Build what was asked with as few nodes as do it clearly. Code goes in a
-  node only where it is clearer than built-in nodes, and stays in one place.
+- In any node graph, build what was asked with as few nodes as do it clearly.
+  Code goes in a node only where it is clearer than built-in nodes, and stays
+  in one place.
+- Name each node for what it does (`scatter_rocks`, not `scatter1`). Where
+  the app has boxes, the nodes of one job share a box labelled with that job.
+- A value someone would tune (an angle, a count, a strength) is set in one
+  visible place, never typed into code or repeated on several nodes.
 {%- if 'houdini' in apps %}
-  Houdini: name each node for what it does (`scatter_rocks`, not `scatter1`).
-  A value someone would tune (an angle, a count, a scale) is a parameter on
-  the node, read with `chf("angle")`, never a number typed into the code.
+  Houdini: network boxes, and parameters read with `chf("angle")`.
+{%- endif %}
+{%- if 'blender' in apps %}
+  Blender: frames, and Group Input sockets.
+{%- endif %}
+{%- if 'comfyui' in apps %}
+  ComfyUI: groups, and one Primitive node feeding every input that shares it.
 {%- endif %}
 - Never read a scene file as text: inspect it through its app. Never
   `grep -r` over scene or cache folders; exclude scene formats from a search.
