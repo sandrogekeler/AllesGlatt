@@ -53,31 +53,21 @@ checks, so these rules hold where `.claude/settings.json` cannot.
   Paths a scene references change inside the app, never on disk.
 - Run code in small steps: one change, check the result, then the next.
   Code run twice gives the same scene: check before creating.
-- In any node graph (a network, node tree, shading network or workflow),
-  build what was asked with as few nodes as do it clearly. Code goes in a node
-  only where it is clearer than built-in nodes, and stays in one place.
-- Name each node for what it does (`scatter_rocks`, not `scatter1`).
-- Where the app has boxes, nodes that do one job together sit in one box
-  labelled with that job (`rocks`, `ocean_foam`).
-{%- if 'houdini' in apps %}
-  Houdini: a network box.
-{%- endif %}
-{%- if 'blender' in apps %}
-  Blender: a frame.
-{%- endif %}
-{%- if 'comfyui' in apps %}
-  ComfyUI: a group.
-{%- endif %}
+- In any node graph, build what was asked with as few nodes as do it clearly.
+  Code goes in a node only where it is clearer than built-in nodes, and stays
+  in one place.
+- Name each node for what it does (`scatter_rocks`, not `scatter1`). Where
+  the app has boxes, the nodes of one job share a box labelled with that job.
 - A value someone would tune (an angle, a count, a strength) is set in one
   visible place, never typed into code or repeated on several nodes.
 {%- if 'houdini' in apps %}
-  Houdini: a parameter on the node, read with `chf("angle")`.
+  Houdini: network boxes, and parameters read with `chf("angle")`.
 {%- endif %}
 {%- if 'blender' in apps %}
-  Blender: a Group Input socket.
+  Blender: frames, and Group Input sockets.
 {%- endif %}
 {%- if 'comfyui' in apps %}
-  ComfyUI: one Primitive node feeding every input that shares it.
+  ComfyUI: groups, and one Primitive node feeding every input that shares it.
 {%- endif %}
 - Never read a scene file as text: inspect it through its app. Never
   `grep -r` over scene or cache folders; exclude scene formats from a search.
