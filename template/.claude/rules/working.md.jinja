@@ -6,8 +6,7 @@ checks, so these rules hold where `.claude/settings.json` cannot.
 
 ## Before changing anything
 
-- Start the session in the project root: the paths in `.claude/settings.json`
-  count from there.
+- Start the session in the project root: `.claude/settings.json` relies on it.
 - Find what is wanted: the request, then the last lines of `notes/LOG.md`.
   Build that and nothing more.
 - Read the open scene first (scene info, error nodes) and say what you will
@@ -53,9 +52,10 @@ checks, so these rules hold where `.claude/settings.json` cannot.
   Paths a scene references change inside the app, never on disk.
 - Run code in small steps: one change, check the result, then the next.
   Code run twice gives the same scene: check before creating.
-- In any node graph, build what was asked with as few nodes as do it clearly.
-  Code goes in a node only where it is clearer than built-in nodes, and stays
-  in one place.
+- Before building a setup or tool, look for one in the app, its plugins and the
+  project's scripts, then online. Say what you reuse or suggest, or why not.
+- Build any node graph with as few nodes as do it clearly. Code goes in a node
+  only where it is clearer than built-in nodes, and stays in one place.
 - Name each node for what it does (`scatter_rocks`, not `scatter1`). Where
   the app has boxes, the nodes of one job share a box labelled with that job.
 - A value someone would tune (an angle, a count, a strength) is set in one
@@ -75,7 +75,7 @@ checks, so these rules hold where `.claude/settings.json` cannot.
   `PureRef.exe -c "load;<board>.pur" -c "exportScene;<temp folder>/pureref.png;2000" -c "exit"`,
   then read that one PNG, overwritten each time. Never run PureRef's `save`.
 - Files from outside (downloaded scenes, HDAs, add-ons, scripts) can run code.
-  Never open one with auto-run on, or run its scripts, without asking.
+  Never install one, run its scripts or open it with auto-run on without asking.
 - Before using a downloaded asset, add it to `notes/ASSETS.md`: its source and
   its licence. No licence, no use.
 - Open a script, JSON or config file with the Read tool before changing it:
