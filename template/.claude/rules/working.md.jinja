@@ -78,9 +78,12 @@ checks, so these rules hold where `.claude/settings.json` cannot.
   Never open one with auto-run on, or run its scripts, without asking.
 - Before using a downloaded asset, add it to `notes/ASSETS.md`: its source and
   its licence. No licence, no use.
-- Before writing a script or tool, read `.claude/rules/scripting.md`.
+- Open a script, JSON or config file with the Read tool before changing it:
+  a shell command can skip the `.claude/rules/` file that loads with it.
+- Before writing a script, a tool or code for an app, read
+  `.claude/rules/scripting.md`, and again after the context was compacted.
 {%- if 'comfyui' in apps %}
-- Before using ComfyUI, read `.claude/rules/comfyui.md`.
+- Before using ComfyUI, do the same with `.claude/rules/comfyui.md`.
 {%- endif %}
 - Commit the text you changed (scripts, notes, configs) with git.
 - The project stays on this machine: never add a git remote or push. An
