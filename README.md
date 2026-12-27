@@ -16,16 +16,17 @@ folders, names and versions, and the template adds only the agent layer.
 
 | File | Tier | What it does |
 |---|---|---|
-| `.claude/settings.json` | Locked | Asks before deletes, moves, uploads, connector calls, code run inside an app, renders and cooks. Blocks reading scene files as text, the paid tools, git remotes and `gh`. |
+| `.claude/settings.json` | Locked | Asks before deletes, moves, uploads, connector calls, code run inside an app, renders and cooks. Blocks reading scene files as text, the paid tools, git remotes and `gh`. Tells the agent when `notes/LOG.md` is over its limit. |
 | `.mcp.json` | Locked | The Houdini, Blender, ComfyUI and reMarkable MCP servers, at pinned versions |
 | `.claude/rules/working.md` | Locked | How an agent works in a 3D app: version up, never overwrite, renders only after a yes |
 | `.claude/rules/writing.md`, `simplicity.md` | Locked | AllesSandro's copies, unchanged |
 | `.claude/rules/scripting.md` | Locked | Scripts and tools in the apps; loads with a script, and `working.md` points to it |
 | `.claude/rules/comfyui.md` | Locked | With ComfyUI: where workflows, models and outputs go, seeds, model licences, texture maps |
+| `.claude/rules/notes.md` | Locked | What `notes/LOG.md` holds, and how its oldest lines move to an archive; loads with a file in `notes/` |
 | `.claude/rules/template-files.md` | Locked | Which files are locked, and how to update |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Seeded | The project's own agent file, and the two that import it |
 | `.gitignore` | Seeded | An allowlist: git tracks text only |
-| `notes/LOG.md`, `notes/ASSETS.md` | Seeded | One line per agent session; the source and licence of every downloaded asset |
+| `notes/LOG.md`, `notes/ASSETS.md` | Seeded | What each agent session did and what still applies; the source and licence of every downloaded asset |
 | `ref/`, `assets/`, `scenes/`, … | Seeded | The folder layout, only for a project without Prism |
 
 **Locked** files are re-applied on every update; a local edit shows as a merge

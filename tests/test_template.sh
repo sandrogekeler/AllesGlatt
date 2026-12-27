@@ -40,7 +40,7 @@ for d in scenes cache render; do [ ! -e "$WORK/out/prism/$d" ] || fail "prism pr
 grep -q 'Prism finds files' "$WORK/out/prism/.claude/rules/working.md" || fail "prism rules missing"
 grep -q "E:/Projects/MyProject" "$WORK/out/prism/AGENTS.md" || fail "storage path missing"
 grep -q "Tester.s yes" "$WORK/out/prism/.claude/rules/working.md" || fail "owner name missing"
-for r in scripting comfyui; do
+for r in scripting comfyui notes; do
   head -1 "$WORK/out/prism/.claude/rules/$r.md" | grep -q "^---$" || fail "$r rule is not path-scoped"
 done
 grep -q 'rules/comfyui.md' "$WORK/out/prism/.claude/rules/working.md" || fail "no pointer to comfyui.md"
@@ -82,6 +82,17 @@ for f in scenes/maya/x_v0001.ma cache/x.bgeo.sc render/x.1001.exr .claude/settin
   if grep -qx "$f" <<<"$tracked"; then fail "$f is tracked"; fi
 done
 echo "ok  gitignore"
+
+echo "== the log check speaks up only over the limit"
+P="$WORK/out/prism"
+check=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["hooks"]["SessionStart"][0]["hooks"][0]["command"])' "$P/.claude/settings.json")
+log_check() { CLAUDE_PROJECT_DIR="$1" sh -c "$check"; }
+[ -z "$(log_check "$P")" ] || fail "log check complains about a fresh log"
+[ -z "$(log_check "$WORK/nowhere")" ] || fail "log check complains without a log"
+mkdir -p "$WORK/a project/notes"
+head -c 12001 /dev/zero | tr '\0' x > "$WORK/a project/notes/LOG.md"
+log_check "$WORK/a project" | grep -q 'over its 12 KB limit' || fail "log check misses a long log"
+echo "ok  log check"
 
 echo "== pins agree with the setup docs"
 pin=$(grep -o 'mcp-for-blender==[0-9.]*' "$WORK/out/prism/.mcp.json")
