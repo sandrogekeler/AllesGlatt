@@ -1,0 +1,37 @@
+name: tmp-windows
+on:
+  push:
+    branches: [claude/project-thread-dzyf31]
+permissions:
+  contents: read
+jobs:
+  hook:
+    strategy:
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - run: pip install -r tests/requirements.txt
+      - run: copier copy --trust --defaults --vcs-ref HEAD -d owner=T -d project_name=T . "../out dir"
+      - shell: python
+        run: |
+          import json, os, pathlib, subprocess, sys
+          p = pathlib.Path("../out dir").resolve()
+          cmd = json.loads((p / ".claude/settings.json").read_text())["hooks"]["SessionStart"][0]["hooks"][0]["command"]
+          sh = r"C:\Program Files\Git\bin\bash.exe" if os.name == "nt" else "sh"
+          def run():
+              r = subprocess.run([sh, "-c", cmd], env={**os.environ, "CLAUDE_PROJECT_DIR": str(p)}, capture_output=True, text=True)
+              print(p, r)
+              return r
+          r = run(); assert (r.returncode, r.stdout, r.stderr) == (0, "", "")
+          (p / "notes/LOG.md").write_text("x" * 99 + "\n" * 1 + ("y" * 99 + "\n") * 130)
+          r = run(); assert r.returncode == 0 and "over its 12 KB limit" in r.stdout and r.stderr == ""
+          (p / "notes/LOG.md").unlink()
+          r = run(); assert (r.returncode, r.stdout, r.stderr) == (0, "", "")
