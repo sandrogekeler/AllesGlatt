@@ -37,12 +37,27 @@
 {%- if 'remarkable' in mcp_servers -%}
   {%- set allow = allow + ["mcp__remarkable__*"] -%}
 {%- endif -%}
+{#- Tells the agent when the log it reads every session has outgrown its limit.
+  On Windows this runs in Git Bash, which Git for Windows brings. -#}
+{%- set log_check = 'f="$CLAUDE_PROJECT_DIR/notes/LOG.md"; [ ! -f "$f" ] || [ $(wc -c < "$f") -le 12000 ] || echo "notes/LOG.md is over its 12 KB limit. This session archives its oldest lines, as .claude/rules/notes.md describes."' -%}
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "env": { "DISABLE_FEEDBACK_COMMAND": "1", "CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY": "1" },
 {%- if mcp_servers %}
   "enabledMcpjsonServers": {{ mcp_servers | tojson }},
 {%- endif %}
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": {{ log_check | tojson }}
+          }
+        ]
+      }
+    ]
+  },
   "permissions": {
 {%- for name, rules in [("deny", deny), ("ask", ask), ("allow", allow)] %}
     "{{ name }}": [
