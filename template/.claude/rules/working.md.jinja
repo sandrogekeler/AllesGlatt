@@ -107,8 +107,9 @@ checks, so these rules hold where `.claude/settings.json` cannot.
   frames in a new version folder. Report the command, the log and how to stop
   it. Never stop a job you did not start.
 - Stay inside the machine's RAM and VRAM, listed in `AGENTS.md`: on a small
-  machine, preview at half resolution and low samples. One heavy job at a
-  time. Check free disk space before a cache or render.
+  machine, preview at half resolution and low samples.
+- One heavy job at a time. Before one, check free disk space and that no other
+  program keeps the graphics card busy. If one does, ask.
 {%- if 'resolve' in apps %}
 - DaVinci Resolve keeps its projects in its own database. Before changing one,
   export it as a `.drp` into `notes/` (Project Manager, Export Project).
